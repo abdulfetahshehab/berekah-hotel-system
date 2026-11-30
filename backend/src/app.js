@@ -38,6 +38,10 @@ app.use(express.json({ limit: "10mb" })); //Parse incoming JSON bodies. 10mb lim
 app.use(express.urlencoded({ extended: true, limit: "10mb" })); //Parse URL-encoded form bodies.
 // ✅ Serve the frontend files
 app.use(express.static(path.join(__dirname, "../../frontend")));
+// ✅ Health check for EthioDeploy
+app.get("/healthz", (req, res) => {
+  res.status(200).send("ok");
+});
 // ---------- API routes ----------
 // Every new route group gets mounted here with one line.
 app.use("/api/auth", authRoutes);
