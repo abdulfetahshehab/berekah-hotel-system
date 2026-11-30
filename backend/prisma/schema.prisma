@@ -1,0 +1,445 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// COMMON ENUMS 
+enum RecordStatus {
+  ACTIVE
+  INACTIVE
+}
+
+// STAFF MODEL
+
+enum StaffRole {
+  ADMIN
+  CHIEF
+  RECEPTIONIST
+}
+
+model Staff {
+  id        Int          @id @default(autoincrement())
+  staffId   String       @unique
+  name      String
+  username  String       @unique
+  password  String
+  role      StaffRole
+  phone     String
+  email     String?
+  status    RecordStatus @default(ACTIVE)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@map("staff") //make the model name to lowercase instead of default Staff
+}
+
+// FOOD & FOODCATEGORY MODEL
+
+model FoodCategory {
+  id        Int          @id @default(autoincrement())
+  slug      String       @unique // "burger", "pizza", "drink" used in data-category="burger" field
+  label     String // "Burgers", "Pizza", "Drinks"
+  sortOrder Int          @default(0) // You control button order in the UI
+  status    RecordStatus @default(ACTIVE)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  foods Food[]
+
+  @@map("food_category")
+}
+
+enum FoodStatus {
+  AVAILABLE
+  UNAVAILABLE
+}
+
+model Food {
+  id          Int        @id @default(autoincrement())
+  foodCode    String     @unique
+  name        String
+  description String?
+  categoryId  Int
+  price       Decimal    @db.Decimal(10, 2)
+  status      FoodStatus @default(AVAILABLE)
+  isActive    Boolean    @default(true) 
+  image       String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  category   FoodCategory @relation(fields: [categoryId], references: [id])
+  orderItems OrderItem[]
+
+  @@map("food")
+}
+
+// CUSTOMER MODEL
+
+model Customer {
+  id           Int          @id @default(autoincrement())
+  customerCode String       @unique
+  name         String
+  phone        String
+  email        String?
+  status       RecordStatus @default(ACTIVE)
+  notes        String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  orders        Order[]
+  roomBookings  RoomBooking[]
+  venueBookings VenueBooking[]
+
+  @@map("customer")
+}
+
+// PAYMENTMETHOD MODEL
+model PaymentMethod {
+  id            Int          @id @default(autoincrement())
+  code          String       @unique // "CBE", "TELEBIRR", "EBIRR"
+  label         String // "Commercial Bank of Ethiopia"
+  accountNumber String // "1000301369992"
+  description   String?
+  icon          String? // optional icon class
+  sortOrder     Int          @default(0)
+  status        RecordStatus @default(ACTIVE)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  orders        Order[]
+  roomBookings  RoomBooking[]
+  venueBookings VenueBooking[]
+
+  @@map("payment_method")
+}
+
+// ORDER MODEL
+enum OrderType {
+  DELIVERY
+  PICKUP
+  DINE_IN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+model Order {
+  id               Int         @id @default(autoincrement())
+  orderNumber      String      @unique
+  customerId       Int
+  orderType        OrderType
+  address          String?
+  deliveryDistance String? // e.g. "1–5 km"
+  deliveryFee      Decimal     @default(0) @db.Decimal(10, 2)
+  tableRoom        String?
+  paymentMethodId  Int
+  paymentReference String
+  notes            String?
+  subtotal         Decimal     @db.Decimal(10, 2)
+  total            Decimal     @db.Decimal(10, 2)
+  status           OrderStatus @default(PENDING)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  paymentMethod PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+  items         OrderItem[]
+
+  @@map("order")
+}
+
+// ORDERITEM MODEL
+
+model OrderItem {
+  id       Int     @id @default(autoincrement())
+  orderId  Int
+  foodId   Int
+  foodName String 
+  price    Decimal @db.Decimal(10, 2) 
+  quantity Int
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  food  Food  @relation(fields: [foodId], references: [id])
+
+  @@map("order_item")
+}
+
+//ROOM MODEL
+enum RoomType {
+  SINGLE
+  DOUBLE
+  TWIN
+  TRIPLE
+  KING
+  STUDIO
+  DELUXE
+  SUITE
+  FAMILY
+  CONNECTING
+}
+
+enum RoomStatus {
+  AVAILABLE
+  RESERVED
+  OCCUPIED
+  MAINTENANCE
+}
+
+enum RoomFacility {
+  // Connectivity
+  WIFI
+  SMART_TV
+  WORK_DESK
+
+  // Climate & comfort
+  AC
+  HEATING
+  FAN
+  BALCONY
+  TERRACE
+  WINDOW_VIEW
+
+  // Bathroom
+  PRIVATE_BATHROOM
+  SHOWER
+  BATHTUB
+  HOT_WATER
+  HAIR_DRYER
+  TOILETRIES
+
+  // Food & drink
+  BREAKFAST
+  FRIDGE
+  KITCHEN
+  COFFEE_MAKER
+  ELECTRIC_KETTLE
+
+  // Extra
+  IRON
+  SOFA
+  TELEPHONE
+  LAUNDRY
+  PARKING
+  EV_CHARGING
+  WHEELCHAIR_ACCESSIBLE
+}
+
+model Room {
+  id          Int            @id @default(autoincrement())
+  roomNumber  String         @unique
+  roomName    String
+  roomType    RoomType
+  price       Decimal        @db.Decimal(10, 2)
+  guestNumber Int
+  rating      Decimal        @default(5.0) @db.Decimal(3, 1)
+  facilities  RoomFacility[]
+  description String?
+  roomImage   String?
+  isActive    Boolean        @default(true)
+  status      RoomStatus     @default(AVAILABLE)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  roomBookings RoomBooking[] 
+
+  @@map("room")
+}
+
+// ROOM BOOKING MODEL 
+
+// ROOMBOOKING MODEL
+
+enum RoomBookingStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+}
+
+model RoomBooking {
+  id               Int               @id @default(autoincrement())
+  bookingNumber    String            @unique
+  customerId       Int
+  roomId           Int
+  checkIn          DateTime
+  checkOut         DateTime
+  nights           Int
+  guestCount       Int
+  pricePerNight    Decimal           @db.Decimal(10, 2) // snapshot
+  total            Decimal           @db.Decimal(10, 2)
+  paymentMethodId  Int
+  paymentReference String?
+  notes            String?
+  status           RoomBookingStatus @default(PENDING)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  room          Room          @relation(fields: [roomId], references: [id])
+  paymentMethod PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+
+  @@map("room_booking")
+}
+
+// VENUE  AND HALL MODEL
+
+enum VenueCategory {
+  CONFERENCE
+  WEDDING
+  PARTY
+  WORKSHOP
+  OUTDOOR
+  OTHER
+}
+
+enum VenueStatus {
+  AVAILABLE
+  BOOKED
+  MAINTENANCE
+}
+
+enum VenueFacility {
+  PROJECTOR
+  SOUND_SYSTEM
+  MICROPHONE
+  STAGE
+  WIFI
+  CHAIRS
+  TABLES
+  PRAYER_AREA
+  AC
+  CATERING
+  PARKING
+  WHEELCHAIR_ACCESSIBLE
+}
+
+model Venue {
+  id          Int             @id @default(autoincrement())
+  venueCode   String          @unique
+  name        String
+  category    VenueCategory
+  capacity    Int
+  price       Decimal         @db.Decimal(10, 2)
+  facilities  VenueFacility[]
+  description String?
+  image       String?
+  isActive    Boolean         @default(true)
+  status      VenueStatus     @default(AVAILABLE)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  venueBookings VenueBooking[] 
+
+  @@map("venue")
+}
+
+// VENUE BOOKING MODEL
+
+enum VenueBookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model VenueBooking {
+  id               Int                @id @default(autoincrement())
+  bookingNumber    String             @unique
+  customerId       Int
+  venueId          Int
+  eventType        String
+  eventDate        DateTime
+  guestCount       Int
+  amount           Decimal            @db.Decimal(10, 2)
+  paymentMethodId  Int
+  paymentReference String?
+  notes            String?
+  status           VenueBookingStatus @default(PENDING)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  venue         Venue         @relation(fields: [venueId], references: [id])
+  paymentMethod PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+
+  @@map("venue_booking")
+}
+
+// SETTINGS MODEL
+
+model Settings {
+  id Int @id @default(1)
+
+  // Hotel info
+  hotelName   String
+  tagline     String?
+  email       String?
+  phone       String?
+  description String?
+  address     String?
+  city        String?
+  country     String?
+  whatsapp    String?
+  telegram    String?
+  mapLink     String?
+
+  // Order settings
+  acceptOrders        Boolean @default(true)
+  deliveryOrders      Boolean @default(true)
+  pickupOrders        Boolean @default(true)
+  dineInOrders        Boolean @default(true)
+  minOrder            Decimal @default(0) @db.Decimal(10, 2)
+  maxDeliveryDistance Int     @default(20)
+
+  // Booking settings
+  roomBookings        Boolean @default(true)
+  venueBookings       Boolean @default(true)
+  requireConfirmation Boolean @default(true)
+  checkInTime         String  @default("14:00")
+  checkOutTime        String  @default("12:00")
+
+  // Notifications
+  notifyFoodOrder    Boolean @default(true)
+  notifyRoomBooking  Boolean @default(true)
+  notifyVenueBooking Boolean @default(true)
+  notifyLowStock     Boolean @default(true)
+
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+// USER MESSAGE MODEL
+enum MessageStatus {
+  UNREAD
+  READ
+  REPLIED
+}
+
+model ContactMessage{
+  id        Int @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String?
+  subject   String?
+  message   String
+  status    MessageStatus  @default(UNREAD)
+  createdAt DateTime @default(now())
+  @@map("contact_message")
+}

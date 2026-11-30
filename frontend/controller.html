@@ -1,0 +1,4445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berekah Hotel | Controller</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="style/controller.css" />
+    <link rel="stylesheet" href="style/toast.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="controller-layout">
+      <!-- Side bare -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <i class="bi bi-buildings"></i>
+          </div>
+          <div class="brand-text">
+            <h2>BEREKAH</h2>
+            <span>HOTEL MANAGEMENT</span>
+          </div>
+          <button class="sidebar-close" id="sidebarClose">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <div class="staff-profile">
+          <div class="staff-avatar">
+            <i class="bi bi-person"></i>
+          </div>
+          <div class="staff-info">
+            <strong id="staffName">Staff User</strong>
+            <span id="staffRole">Administrator</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section">
+            <span class="nav-title">MAIN</span>
+
+            <a href="#" class="nav-link active" data-page="dashboard">
+              <i class="bi bi-grid-1x2"></i>
+              <span>Dashboard</span>
+            </a>
+          </div>
+
+          <div class="nav-section">
+            <span class="nav-title">HOTEL MANAGEMENT</span>
+
+            <a href="#" class="nav-link" data-page="food">
+              <i class="bi bi-egg-fried"></i>
+              <span>Food & Menu</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="orders">
+              <i class="bi bi-receipt"></i>
+              <span>Orders</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="rooms">
+              <i class="bi bi-door-open"></i>
+              <span>Rooms</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="bookings">
+              <i class="bi bi-calendar-check"></i>
+              <span>Bookings</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="venues">
+              <i class="bi bi-buildings"></i>
+              <span>Venues & Events</span>
+            </a>
+            <a href="#" class="nav-link" data-page="venue-bookings">
+              <i class="bi bi-calendar-event"></i> <span>Venue Bookings</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="customers">
+              <i class="bi bi-people"></i>
+              <span>Customers</span>
+            </a>
+            <a href="#" class="nav-link" data-page="messages">
+              <i class="bi bi-envelope"></i>
+              <span>Messages</span>
+            </a>
+          </div>
+ 
+          <div class="nav-section">
+            <span class="nav-title">SYSTEM</span>
+
+            <a href="#" class="nav-link" data-page="staff">
+              <i class="bi bi-person-badge"></i>
+              <span>Staff & Users</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="reports">
+              <i class="bi bi-bar-chart"></i>
+              <span>Reports</span>
+            </a>
+
+            <a href="#" class="nav-link" data-page="settings">
+              <i class="bi bi-gear"></i>
+              <span>Settings</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="index.html" class="sidebar-home">
+            <i class="bi bi-globe2"></i>
+            <span>View Hotel Website</span>
+          </a>
+
+          <button class="logout-btn" id="logoutBtn">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="main-content">
+        <!-- header -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle">
+              <i class="bi bi-list"></i>
+            </button>
+
+            <div class="page-heading">
+              <span>Management System</span>
+              <h1 id="pageTitle">Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="topbar-right" style="position: relative;">
+
+            <!-- NOTIFICATIONS -->
+            <button class="notification-btn" id="notificationBtn">
+              <i class="bi bi-bell"></i>
+              <span class="notification-count" id="notificationCount" style="display: none;">0</span>
+            </button>
+
+            <!-- NOTIFICATION DROPDOWN (Hidden by default) -->
+            <div class="topbar-dropdown" id="notificationDropdown">
+              <div class="dropdown-header">Notifications</div>
+              <div class="dropdown-body" id="notificationList">
+                <div class="dropdown-item">No new notifications</div>
+              </div>
+            </div>
+
+            <!-- USER PROFILE -->
+            <div class="topbar-user" id="userProfileBtn" style="cursor: pointer;">
+              <div class="topbar-avatar">
+                <i class="bi bi-person"></i>
+              </div>
+              <div class="topbar-user-info">
+                <strong id="topbarStaffName">Staff User</strong>
+                <span id="topbarStaffRole">Administrator</span>
+              </div>
+              <i class="bi bi-chevron-down"></i>
+            </div>
+
+            <!-- USER DROPDOWN (Hidden by default) -->
+            <div class="topbar-dropdown" id="userDropdown">
+              <div class="dropdown-header" id="userDropdownName">Staff User</div>
+              <button class="dropdown-item" id="dropdownLogoutBtn">
+                <i class="bi bi-box-arrow-right"></i> Logout
+              </button>
+            </div>
+
+          </div>
+        </header>
+        <!-- Dashord page -->
+        <section class="content-area" id="contentArea">
+          <div class="dashboard-content">
+            <div class="welcome-header">
+              <div>
+                <span class="content-label">ADMIN DASHBOARD</span>
+                <h2>Welcome back, <span id="welcomeName">Admin</span></h2>
+                <p>
+                  Here's an overview of what's happening at Berekah Hotel today.
+                </p>
+              </div>
+
+              <div class="current-date">
+                <i class="bi bi-calendar3"></i>
+                <span id="currentDate"></span>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <div class="summary-card">
+                <div class="summary-icon">
+                  <i class="bi bi-cash-stack"></i>
+                </div>
+                <div class="summary-info">
+                  <span>Today's Revenue</span>
+                  <strong id="todayRevenue"></strong>
+                  <small>From all services</small>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-icon">
+                  <i class="bi bi-receipt"></i>
+                </div>
+                <div class="summary-info">
+                  <span>Food Orders</span>
+                  <strong id="todayOrder"></strong>
+                  <small>Today's orders</small>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-icon">
+                  <i class="bi bi-door-open"></i>
+                </div>
+                <div class="summary-info">
+                  <span>Room Bookings</span>
+                  <strong id="todayBooking"></strong>
+                  <small>Today's bookings</small>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-icon">
+                  <i class="bi bi-calendar-event"></i>
+                </div>
+                <div class="summary-info">
+                  <span>Venue/Hall Bookings</span>
+                  <strong id="todayVenue"></strong>
+                  <small>Today's Venue bookings</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-section-grid">
+              <div class="dashboard-panel revenue-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Revenue Overview</h3>
+                    <p>Hotel last 7 day's revenue performance</p>
+                  </div>
+                </div>
+
+                <div
+                  class="revenue-chart"
+                  style="position: relative; height: 250px"
+                >
+                  <canvas id="revenueChart"></canvas>
+                </div>
+              </div>
+
+              <div class="dashboard-panel room-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Room Status</h3>
+                    <p>Current room availability</p>
+                  </div>
+
+                  <a href="#" class="view-all" style="cursor: pointer"
+                    >View Rooms</a
+                  >
+                </div>
+
+                <div class="room-status-list">
+                  <div class="room-status">
+                    <span class="status-dot available"></span>
+                    <span>Available</span>
+                    <strong id="DBavailableRooms">0</strong>
+                  </div>
+
+                  <div class="room-status">
+                    <span class="status-dot occupied"></span>
+                    <span>Occupied</span>
+                    <strong id="DBoccupideRooms">0</strong>
+                  </div>
+
+                  <div class="room-status">
+                    <span class="status-dot reserved"></span>
+                    <span>Reserved</span>
+                    <strong id="DBreservedRooms">0</strong>
+                  </div>
+
+                  <div class="room-status">
+                    <span class="status-dot maintenance"></span>
+                    <span>Maintenance</span>
+                    <strong id="DBmaintenanceRooms">0</strong>
+                  </div>
+                </div>
+
+                <div class="room-total">
+                  <span>Total Rooms</span>
+                  <strong id="DBtotalRooms">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-section-grid lower-grid">
+              <div class="dashboard-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Recent Food Orders</h3>
+                    <p>Latest customer orders</p>
+                  </div>
+
+                  <a href="#" class="view-all" style="cursor: pointer"
+                    >View All</a
+                  >
+                </div>
+
+                <div class="dashboard-table-wrapper">
+                  <table class="dashboard-table">
+                    <thead>
+                      <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Type</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+
+                    <tbody id="recentOrders"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="dashboard-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Recent Bookings</h3>
+                    <p>Rooms and venues</p>
+                  </div>
+
+                  <a href="#" class="view-all" style="cursor: pointer"
+                    >View All</a
+                  >
+                </div>
+
+                <div class="dashboard-table-wrapper">
+                  <table class="dashboard-table">
+                    <thead>
+                      <tr>
+                        <th>Room</th>
+                        <th>Customer</th>
+                        <th>Type</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+
+                    <tbody id="recentBookings"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-actions-panel dashboard-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Quick Actions</h3>
+                  <p>Frequently used management tools</p>
+                </div>
+              </div>
+
+              <div class="quick-actions">
+                <a href="#" class="quick-action">
+                  <div class="quick-action-icon">
+                    <i class="bi bi-plus-circle"></i>
+                  </div>
+                  <div>
+                    <strong>Add Food Item</strong>
+                    <span>Add a new menu item</span>
+                  </div>
+                </a>
+
+                <a href="#" class="quick-action">
+                  <div class="quick-action-icon">
+                    <i class="bi bi-door-open"></i>
+                  </div>
+                  <div>
+                    <strong>Manage Rooms</strong>
+                    <span>View room availability</span>
+                  </div>
+                </a>
+
+                <a href="#" class="quick-action">
+                  <div class="quick-action-icon">
+                    <i class="bi bi-calendar-plus"></i>
+                  </div>
+                  <div>
+                    <strong>New Booking</strong>
+                    <span>Create a reservation</span>
+                  </div>
+                </a>
+
+                <a href="#" class="quick-action">
+                  <div class="quick-action-icon">
+                    <i class="bi bi-person-plus"></i>
+                  </div>
+                  <div>
+                    <strong>Add Staff</strong>
+                    <span>Create a staff account</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOD page -->
+        <section class="content-area management-page" id="foodMenuPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">FOOD MANAGEMENT</span>
+              <h2>Food & Menu</h2>
+              <p>
+                Manage food items, categories, prices and menu availability.
+              </p>
+            </div>
+
+            <button class="primary-action" id="addFoodBtn">
+              <i class="bi bi-plus-lg"></i>
+              Add Food Item
+            </button>
+          </div>
+
+          <div class="management-summary">
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-egg-fried"></i>
+              </div>
+              <div>
+                <span>Total Food Items</span>
+                <strong id="totalFoodItems"></strong>
+              </div>
+            </div>
+
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <div>
+                <span>Available</span>
+                <strong id="availableFoodItems"></strong>
+              </div>
+            </div>
+
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-x-circle"></i>
+              </div>
+              <div>
+                <span>Unavailable</span>
+                <strong id="unavailableFoodItems"></strong>
+              </div>
+            </div>
+
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-tags"></i>
+              </div>
+              <div>
+                <span>Categories</span>
+                <strong id="totalFoodCategories"></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="management-toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input
+                type="search"
+                id="foodSearch"
+                placeholder="Search food items..."
+              />
+            </div>
+
+            <select class="management-filter" id="foodCategoryFilter">
+              <option value="all">All Categories</option>
+            </select>
+
+            <select class="management-filter" id="foodStatusFilter">
+              <option value="all">All Status</option>
+              <option value="available">Available</option>
+              <option value="unavailable">Unavailable</option>
+            </select>
+          </div>
+
+          <div class="management-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Menu Items</h3>
+                <p>All food items available on the hotel menu</p>
+              </div>
+
+              <span class="item-count" id="foodItemCount">8 Items</span>
+            </div>
+
+            <div class="food-table-wrapper">
+              <table class="management-table" id="foodTable">
+                <thead>
+                  <tr>
+                    <th>Food</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="foodTableBody"></tbody>
+              </table>
+
+              <div class="table-no-results" id="foodNoResults">
+                <i class="bi bi-search"></i>
+                <h4>No food items found</h4>
+                <p>Try changing your search or filter.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Food modal -->
+        <div class="food-modal" id="foodModal">
+          <div class="food-modal-backdrop" id="foodModalBackdrop"></div>
+          <div class="food-modal-dialog">
+            <div class="food-modal-header">
+              <div>
+                <span class="content-label">FOOD MANAGEMENT</span>
+                <h2 id="foodModalTitle">Add Food Item</h2>
+              </div>
+
+              <button
+                type="button"
+                class="food-modal-close"
+                id="foodModalClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <form id="foodForm">
+              <div class="food-form-grid">
+                <div class="food-form-group food-form-full">
+                  <label for="foodName">* Food Name</label>
+                  <input
+                    type="text"
+                    id="foodName"
+                    class="food-form-input"
+                    placeholder="Enter food name"
+                    required
+                  />
+                </div>
+
+                <div class="food-form-group">
+                  <label for="foodCategory">* Category</label>
+                  <select id="foodCategory" class="food-form-input" required>
+                    <option value="">Select category</option>
+                  </select>
+                  <button
+                    type="button"
+                    class="add-category-link"
+                    id="openAddCategoryBtn"
+                  >
+                    <i class="bi bi-plus-circle"></i>
+                    New Category
+                  </button>
+                </div>
+
+                <div class="food-form-group">
+                  <label for="foodPrice">* Price (ETB)</label>
+                  <input
+                    type="number"
+                    id="foodPrice"
+                    class="food-form-input"
+                    placeholder="Enter price"
+                    min="0"
+                    step="1"
+                    required
+                  />
+                </div>
+
+                <div class="food-form-group food-form-full">
+                  <label for="foodDescription">Description</label>
+                  <textarea
+                    id="foodDescription"
+                    class="food-form-input food-form-textarea"
+                    placeholder="Describe the food item"
+                    rows="4"
+                  ></textarea>
+                </div>
+
+                <div class="food-form-group food-form-full">
+                  <label>Food Image</label>
+
+                  <input type="file" id="foodImage" accept="image/*" hidden />
+
+                  <div class="food-image-preview" id="foodImagePreview">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                    <span>Click to choose food image</span>
+                  </div>
+                </div>
+
+                <div class="food-form-group food-form-full">
+                  <label>Availability</label>
+
+                  <div class="food-availability-options">
+                    <label class="food-radio-option">
+                      <input
+                        type="radio"
+                        name="foodAvailability"
+                        value="available"
+                        checked
+                      />
+                      <span>Available</span>
+                    </label>
+
+                    <label class="food-radio-option">
+                      <input
+                        type="radio"
+                        name="foodAvailability"
+                        value="unavailable"
+                      />
+                      <span>Unavailable</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-modal-actions">
+                <button
+                  type="button"
+                  class="secondary-action"
+                  id="foodCancelBtn"
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" class="primary-action">
+                  <i class="bi bi-check2"></i>
+                  <span id="foodSaveText">Save Food Item</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ==================== ADD CATEGORY MODAL ==================== -->
+        <div class="add-category-modal" id="addCategoryModal">
+          <div class="add-category-backdrop" id="addCategoryBackdrop"></div>
+
+          <div class="add-category-dialog">
+            <div class="add-category-header">
+              <div>
+                <span class="content-label">FOOD MANAGEMENT</span>
+                <h2>Add Category</h2>
+              </div>
+              <button
+                type="button"
+                class="food-food-modal-close"
+                id="addCategoryClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <form id="addCategoryForm">
+              <div class="food-form-grid">
+                <div class="food-form-group food-form-full">
+                  <label for="newCategoryLabel">Category Name</label>
+                  <input
+                    type="text"
+                    id="newCategoryLabel"
+                    class="food-form-input"
+                    placeholder="e.g. Gourmet Burgers"
+                    required
+                  />
+                </div>
+
+                <div class="food-form-group food-form-full">
+                  <label for="newCategorySortOrder">Sort Order</label>
+                  <input
+                    type="number"
+                    id="newCategorySortOrder"
+                    class="food-form-input"
+                    placeholder="0"
+                    min="0"
+                    value="0"
+                  />
+                </div>
+              </div>
+
+              <div class="food-modal-actions">
+                <button
+                  type="button"
+                  class="secondary-action"
+                  id="addCategoryCancelBtn"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="primary-action"
+                  id="addCategorySaveBtn"
+                >
+                  <i class="bi bi-check2"></i>
+                  <span>Save Category</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <!-- ============== END ADD CATEGORY MODAL ==================== -->
+
+        <!-- ORDER page -->
+        <section class="content-area management-page" id="ordersPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">ORDER MANAGEMENT</span>
+              <h2>Orders</h2>
+              <p>Manage customer food orders, payments and order status.</p>
+            </div>
+          </div>
+          <div class="management-summary">
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-receipt"></i>
+              </div>
+              <div>
+                <span>Total Orders</span> <strong id="totalOrders"></strong>
+              </div>
+            </div>
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+              <div>
+                <span>Pending</span>
+                <strong id="pendingOrders"></strong>
+              </div>
+            </div>
+
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-fire"></i>
+              </div>
+              <div>
+                <span>Preparing</span>
+                <strong id="preparingOrders"></strong>
+              </div>
+            </div>
+
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <div>
+                <span>Completed</span>
+                <strong id="completedOrders"></strong>
+              </div>
+            </div>
+          </div>
+          <div class="management-toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input
+                type="search"
+                id="orderSearch"
+                placeholder="Search order, customer or phone..."
+              />
+            </div>
+            <select class="management-filter" id="orderStatusFilter">
+              <option value="all">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="preparing">Preparing</option>
+              <option value="ready">Ready</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+
+            <select class="management-filter" id="orderTypeFilter">
+              <option value="all">All Order Types</option>
+              <option value="delivery">Delivery</option>
+              <option value="pickup">Pickup</option>
+              <option value="dine-in">Dine-in</option>
+            </select>
+          </div>
+          <div class="management-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Customer Orders</h3>
+                <p>All food orders received by the hotel</p>
+              </div>
+              <span class="item-count" id="orderItemCount">8 Orders</span>
+            </div>
+
+            <div class="food-table-wrapper">
+              <table class="management-table" id="ordersTable">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+
+              <div class="table-no-results" id="orderNoResults">
+                <i class="bi bi-search"></i>
+                <h4>No orders found</h4>
+                <p>Try changing your search or filters.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ==================== ORDER DETAILS MODAL ==================== -->
+        <div class="order-modal" id="orderModal">
+          <div class="order-modal-backdrop" id="orderModalBackdrop"></div>
+          <div class="order-modal-dialog">
+            <div class="order-modal-header">
+              <div>
+                <span class="content-label">ORDER DETAILS</span>
+                <h2 id="orderModalTitle">Order Details</h2>
+              </div>
+              <button
+                type="button"
+                class="order-modal-close"
+                id="orderModalClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <div class="order-details-content">
+              <!-- Top Info -->
+              <div class="order-detail-top">
+                <div>
+                  <span>Order Number</span>
+                  <strong id="detailOrderNumber"></strong>
+                </div>
+                <div>
+                  <span>Order Time</span>
+                  <strong id="detailOrderTime"></strong>
+                </div>
+                <div>
+                  <span>Status</span>
+                  <strong id="detailOrderStatus"></strong>
+                </div>
+              </div>
+
+              <!-- Customer Info -->
+              <div class="order-detail-section">
+                <div class="order-detail-section-title">
+                  <i class="bi bi-person"></i>
+                  <h3>Customer Information</h3>
+                </div>
+                <div class="order-detail-grid">
+                  <div>
+                    <span>Customer Name</span>
+                    <strong id="detailCustomerName"></strong>
+                  </div>
+                  <div>
+                    <span>Phone</span>
+                    <strong id="detailCustomerPhone"></strong>
+                  </div>
+                  <div>
+                    <span>Order Type</span>
+                    <strong id="detailOrderType"></strong>
+                  </div>
+                  <div id="detailAddressBox">
+                    <span>Address / Table</span>
+                    <strong id="detailCustomerAddress"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Items List -->
+              <div class="order-detail-section">
+                <div class="order-detail-section-title">
+                  <i class="bi bi-bag"></i>
+                  <h3>Ordered Items</h3>
+                </div>
+                <div class="order-items-list" id="detailOrderItems">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Payment Info -->
+              <div class="order-detail-section">
+                <div class="order-detail-section-title">
+                  <i class="bi bi-credit-card"></i>
+                  <h3>Payment Information</h3>
+                </div>
+                <div class="order-detail-grid">
+                  <div>
+                    <span>Payment Method</span>
+                    <strong id="detailPaymentMethod"></strong>
+                  </div>
+                  <div>
+                    <span>Payment Reference</span>
+                    <strong id="detailPaymentReference"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Total -->
+              <div class="order-total-box">
+                <span>Total Amount</span>
+                <strong id="detailOrderTotal"></strong>
+              </div>
+            </div>
+
+            <div class="order-modal-actions">
+              <button
+                type="button"
+                class="secondary-action"
+                id="orderModalCloseBtn"
+              >
+                Close
+              </button>
+              <button type="button" class="primary-action" id="orderPrintBtn">
+                <i class="bi bi-printer"></i> Print Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order status modal -->
+        <div class="order-status-modal" id="orderStatusModal">
+          <div class="order-status-backdrop" id="orderStatusBackdrop"></div>
+          <div class="order-status-dialog">
+            <div class="order-status-header">
+              <div>
+                <span class="section-kicker">ORDER MANAGEMENT</span>
+                <h3>Update Order Status</h3>
+              </div>
+              <button
+                type="button"
+                class="food-food-modal-close"
+                id="orderStatusClose"
+              >
+                &times;
+              </button>
+            </div>
+            <div class="order-status-content">
+              <div class="status-order-info">
+                <span>Order</span>
+                <strong id="statusOrderNumber"></strong>
+              </div>
+
+              <div class="form-group">
+                <label for="newOrderStatus">New Status</label>
+                <select id="newOrderStatus">
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="preparing">Preparing</option>
+                  <option value="ready">Ready</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <div class="status-note">
+                <i class="bi bi-info-circle"></i>
+                <span
+                  >Updating the status will immediately update the order list
+                  and summary.</span
+                >
+              </div>
+            </div>
+
+            <div class="order-status-actions">
+              <button
+                type="button"
+                class="btn-secondary"
+                id="orderStatusCancelBtn"
+              >
+                Cancel
+              </button>
+              <button type="button" class="btn-primary" id="saveOrderStatusBtn">
+                <i class="bi bi-check2-circle"></i>
+                Update Status
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GUESTS ROOM PAGE-->
+
+        <div class="content-area management-page" id="roomsPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">ROOM MANAGEMENT</span>
+              <h2>Rooms</h2>
+              <p>
+                Manage guest rooms, availability, reservations and room status.
+              </p>
+            </div>
+            <button class="primary-action" id="addRoomBtn">
+              <i class="bi bi-plus-lg"></i>
+              Add Room(s)
+            </button>
+          </div>
+          <div class="management-summary">
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-door-open"></i>
+              </div>
+              <div>
+                <span>Total Rooms</span> <strong id="totalRooms"></strong>
+              </div>
+            </div>
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <div>
+                <span>Available</span>
+                <strong id="availableRooms"></strong>
+              </div>
+            </div>
+
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-person-fill"></i>
+              </div>
+              <div>
+                <span>Occupied</span>
+                <strong id="occupiedRooms"></strong>
+              </div>
+            </div>
+
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-calendar-check"></i>
+              </div>
+              <div>
+                <span>Reserved</span>
+                <strong id="reservedRooms"></strong>
+              </div>
+            </div>
+
+            <div class="management-stat">
+              <div class="management-stat-icon">
+                <i class="bi bi-tools"></i>
+              </div>
+              <div>
+                <span>Maintenance</span>
+                <strong id="maintenanceRooms"></strong>
+              </div>
+            </div>
+          </div>
+          <div class="management-toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input
+                type="search"
+                id="roomSearch"
+                placeholder="Search room, guest or room type..."
+              />
+            </div>
+            <select class="management-filter" id="roomStatusFilter">
+              <option value="all">All Status</option>
+              <option value="available">Available</option>
+              <option value="reserved">Reserved</option>
+              <option value="occupied">Occupied</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+
+            <select class="management-filter" id="roomTypeFilter">
+              <option value="all">All Room Types</option>
+              <option value="SINGLE">Single</option>
+              <option value="DOUBLE">Double</option>
+              <option value="FAMILY">Family</option>
+              <option value="STUDIO">Studio</option>
+              <option value="DELUXE">Deluxe</option>
+              <option value="TWIN">Twin</option>
+              <option value="CONNECTING">Connecting</option>
+              <option value="SUITE">Suite</option>
+              <option value="TRIPLE">Triple</option>
+            </select>
+          </div>
+          <div class="management-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Guest Rooms</h3>
+                <p>All hotel rooms and their current status</p>
+              </div>
+              <span class="item-count" id="roomItemCount"></span>
+            </div>
+            <div class="food-table-wrapper">
+              <table class="management-table" id="roomsTable">
+                <thead>
+                  <tr>
+                    <th>Room</th>
+                    <th>Type</th>
+                    <th>Guest</th>
+                    <th>Price / Night</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="roomsTableBody"></tbody>
+              </table>
+
+              <div class="table-no-results" id="roomNoResults">
+                <i class="bi bi-search"></i>
+                <h4>No rooms found</h4>
+                <p>Try changing your search or filters.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROOM STATUS MODAL -->
+        <div class="room-status-modal" id="roomStatusModal">
+          <div class="room-status-backdrop" id="roomStatusBackdrop"></div>
+          <div class="room-status-dialog">
+            <div class="room-status-header">
+              <div>
+                <span class="content-label">ROOM MANAGEMENT</span>
+                <h3>Update Room Status</h3>
+              </div>
+              <button
+                type="button"
+                class="food-food-modal-close"
+                id="roomStatusClose"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div class="room-status-content">
+              <div class="status-room-info">
+                <span>Room</span>
+                <strong id="statusRoomNumber"></strong>
+              </div>
+
+              <div class="form-group">
+                <label for="newRoomStatus">New Status</label>
+
+                <select id="newRoomStatus">
+                  <option value="available">Available</option>
+                  <option value="reserved">Reserved</option>
+                  <option value="occupied">Occupied</option>
+                  <option value="maintenance">Maintenance</option>
+                </select>
+              </div>
+
+              <div class="room-status-note">
+                <i class="bi bi-info-circle"></i>
+                <span>
+                  Updating the room status will immediately update the room list
+                  and summary.
+                </span>
+              </div>
+            </div>
+
+            <div class="room-status-actions">
+              <button
+                type="button"
+                class="btn-secondary"
+                id="roomStatusCancelBtn"
+              >
+                Cancel
+              </button>
+
+              <button type="button" class="btn-primary" id="saveRoomStatusBtn">
+                <i class="bi bi-check2-circle"></i>
+                Update Status
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== ADD / EDIT ROOM MODAL ==================== -->
+        <div class="room-edit-modal" id="roomEditModal">
+          <div class="room-edit-backdrop" id="roomEditBackdrop"></div>
+          <div class="room-edit-dialog">
+            <div class="room-edit-header">
+              <div>
+                <span class="content-label">ROOM MANAGEMENT</span>
+                <h3 id="roomEditTitle">Add Room</h3>
+              </div>
+              <button type="button" class="food-modal-close" id="roomEditClose">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <form id="roomEditForm">
+              <div class="room-edit-content">
+                <div class="room-edit-grid">
+                  <!-- Room Number & Quantity (Only for Add mode) -->
+                  <div class="form-group" id="roomNumberGroup">
+                    <label for="editRoomNumber"
+                      >Starting Room Number (e.g. 101)</label
+                    >
+                    <input type="number" id="editRoomNumber" min="1" />
+                  </div>
+
+                  <div class="form-group" id="roomQuantityGroup">
+                    <label for="editRoomQuantity">Quantity (How many?)</label>
+                    <input
+                      type="number"
+                      id="editRoomQuantity"
+                      value="1"
+                      min="1"
+                      max="50"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editRoomName">Room Name</label>
+                    <input type="text" id="editRoomName" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editRoomType">Room Type</label>
+                    <select id="editRoomType" required>
+                      <option value="">Select Type</option>
+                      <option value="SINGLE">Single</option>
+                      <option value="DOUBLE">Double</option>
+                      <option value="FAMILY">Family</option>
+                      <option value="STUDIO">Studio</option>
+                      <option value="DELUXE">Deluxe</option>
+                      <option value="TWIN">Twin</option>
+                      <option value="CONNECTING">Connecting</option>
+                      <option value="SUITE">Suite</option>
+                      <option value="TRIPLE">Triple</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editRoomPrice">Price / Night (ETB)</label>
+                    <input type="number" id="editRoomPrice" min="0" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="editRoomGuestNumber">Max Guests</label>
+                    <input
+                      type="number"
+                      id="editRoomGuestNumber"
+                      min="1"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label>Facilities</label>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 10px;
+                      "
+                    >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="facilities"
+                          value="WIFI"
+                        />
+                        Wi-Fi</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="facilities"
+                          value="SMART_TV"
+                        />
+                        Smart TV</label
+                      >
+                      <label
+                        ><input type="checkbox" name="facilities" value="AC" />
+                        AC</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="facilities"
+                          value="SHOWER"
+                        />
+                        Shower</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="facilities"
+                          value="BREAKFAST"
+                        />
+                        Breakfast</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="facilities"
+                          value="BREAKFAST"
+                        />
+                        SOFA</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="facilities"
+                          value="BREAKFAST"
+                        />
+                        KITCHEN</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="facilities"
+                          value="BREAKFAST"
+                        />
+                        FRIDGE</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="facilities"
+                          value="BALCONY"
+                        />
+                        Balcony</label
+                      >
+                    </div>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="editRoomDescription">Description</label>
+                    <textarea id="editRoomDescription" rows="3"></textarea>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label>Room Image</label>
+                    <input type="file" id="roomImage" accept="image/*" hidden />
+                    <div
+                      class="food-image-preview"
+                      id="roomImagePreview"
+                      style="height: 120px"
+                    >
+                      <i class="bi bi-cloud-arrow-up"></i>
+                      <span>Click to choose room image</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="room-edit-actions">
+                <button
+                  type="button"
+                  class="controller-btn secondary-btn"
+                  id="roomEditCancelBtn"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="controller-btn primary-btn"
+                  id="roomSaveBtn"
+                >
+                  <i class="bi bi-check-lg"></i>
+                  <span id="roomSaveText">Save Room</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- BOOKING PAGES -->
+        <section class="content-area management-page" id="bookingsPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">RESERVATION MANAGEMENT</span>
+              <h1>Bookings</h1>
+              <p>
+                Manage room reservations, guest information, check-in and
+                check-out.
+              </p>
+            </div>
+            <button class="controller-btn primary-btn" id="addBookingBtn">
+              <i class="bi bi-plus-lg"></i> New Booking
+            </button>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-calendar-check"></i>
+              </div>
+              <div>
+                <span>Total Bookings</span>
+                <strong id="totalBookings"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+              <div>
+                <span>Pending</span>
+                <strong id="pendingBookings"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-box-arrow-in-right"></i>
+              </div>
+              <div>
+                <span>Check-ins Today</span>
+                <strong id="todayCheckIns"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-box-arrow-right"></i>
+              </div>
+              <div>
+                <span>Check-outs Today</span>
+                <strong id="todayCheckOuts"></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="management-toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input
+                type="text"
+                id="bookingSearch"
+                placeholder="Search guest, booking or room..."
+              />
+            </div>
+
+            <select class="management-filter" id="bookingStatusFilter">
+              <option value="all">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="checked-in">Checked In</option>
+              <option value="checked-out">Checked Out</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+
+            <select class="management-filter" id="bookingRoomFilter">
+              <option value="all">All Room Types</option>
+              <option value="SINGLE">Single</option>
+              <option value="DOUBLE">Double</option>
+              <option value="FAMILY">Family</option>
+              <option value="STUDIO">Studio</option>
+              <option value="DELUXE">Deluxe</option>
+              <option value="TWIN">Twin</option>
+              <option value="CONNECTING">Connecting</option>
+              <option value="SUITE">Suite</option>
+              <option value="TRIPLE">Triple</option>
+            </select>
+          </div>
+
+          <div class="management-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Reservations</h3>
+                <span id="bookingItemCount"></span>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="management-table" id="bookingsTable">
+                <thead>
+                  <tr>
+                    <th>Booking</th>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookingsTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="no-results" id="bookingNoResults">
+              <i class="bi bi-calendar-x"></i>
+              <p>No bookings found.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOOKING STATUS MODAL -->
+
+        <div class="booking-status-modal" id="bookingStatusModal">
+          <div class="booking-status-backdrop" id="bookingStatusBackdrop"></div>
+          <div class="booking-status-dialog">
+            <div class="booking-status-header">
+              <div>
+                <span class="section-label">RESERVATION</span>
+                <h2>Update Booking Status</h2>
+              </div>
+              <button class="food-modal-close" id="bookingStatusClose">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <div class="booking-status-content">
+              <div class="status-booking-info">
+                <span>Booking</span>
+                <strong id="statusBookingNumber"></strong>
+              </div>
+
+              <label for="newBookingStatus">New Status</label>
+              <select id="newBookingStatus">
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="checked-in">Checked In</option>
+                <option value="checked-out">Checked Out</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+
+              <p class="booking-status-note">
+                Changing the reservation status will also be reflected in the
+                booking list.
+              </p>
+            </div>
+
+            <div class="booking-status-actions">
+              <button
+                class="controller-btn secondary-btn"
+                id="bookingStatusCancelBtn"
+              >
+                Cancel
+              </button>
+              <button
+                class="controller-btn primary-btn"
+                id="saveBookingStatusBtn"
+              >
+                <i class="bi bi-check2"></i>
+                Change Status
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW BOOKING MODAL (admin) -->
+        <div class="booking-modal" id="bookingModal">
+          <div class="booking-modal-backdrop" id="bookingModalBackdrop"></div>
+          <div class="booking-dialog">
+            <div class="booking-modal-header">
+              <div>
+                <span class="section-label">RESERVATION MANAGEMENT</span>
+                <h2>New Booking</h2>
+              </div>
+              <button
+                type="button"
+                class="food-modal-close"
+                id="bookingModalClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <form id="bookingForm">
+              <div class="booking-form-body">
+                <div class="booking-form-section">
+                  <h3>Guest Information</h3>
+                  <div class="booking-form-grid">
+                    <div class="form-group">
+                      <label for="bookingGuestName">Guest Name</label>
+                      <input type="text" id="bookingGuestName" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="bookingGuestPhone">Phone Number</label>
+                      <input type="tel" id="bookingGuestPhone" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="bookingGuestEmail">Email</label>
+                      <input type="email" id="bookingGuestEmail" />
+                    </div>
+                    <div class="form-group">
+                      <label for="bookingGuestCount">Number of Guests</label>
+                      <input
+                        type="number"
+                        id="bookingGuestCount"
+                        min="1"
+                        value="1"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="booking-form-section">
+                  <h3>Room & Stay</h3>
+                  <div class="booking-form-grid">
+                    <div class="form-group">
+                      <label for="bookingRoom">Room (Available only)</label>
+                      <select id="bookingRoom" required>
+                        <option value="">Select a room</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="bookingRoomPrice">Price / Night</label>
+                      <input
+                        type="text"
+                        id="bookingRoomPrice"
+                        value="ETB 0"
+                        readonly
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="bookingCheckIn">Check-in</label>
+                      <input type="date" id="bookingCheckIn" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="bookingCheckOut">Check-out</label>
+                      <input type="date" id="bookingCheckOut" required />
+                    </div>
+                    <p
+                      id="availabilityMessage"
+                      style="
+                        font-size: 13px;
+                        margin-top: 5px;
+                        display: none;
+                        font-weight: 500;
+                      "
+                    ></p>
+                  </div>
+                </div>
+
+                <div class="booking-form-section">
+                  <h3>Payment</h3>
+                  <div class="booking-form-grid">
+                    <div class="form-group">
+                      <label for="bookingPaymentMethod">Payment Method</label>
+                      <select id="bookingPaymentMethod" required>
+                        <option value="">Select payment method</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="bookingPaymentReference"
+                        >Payment Reference</label
+                      >
+                      <input type="text" id="bookingPaymentReference" />
+                    </div>
+                    <div class="form-group full-width">
+                      <label for="bookingNotes">Notes</label>
+                      <textarea id="bookingNotes" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="booking-total-box">
+                  <div>
+                    <span>Number of Nights</span>
+                    <strong id="bookingNights">0</strong>
+                  </div>
+                  <div>
+                    <span>Price / Night</span>
+                    <strong id="bookingTotalPrice">ETB 0</strong>
+                  </div>
+                  <div class="booking-grand-total">
+                    <span>Total</span>
+                    <strong id="bookingGrandTotal">ETB 0</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="booking-modal-actions">
+                <button
+                  type="button"
+                  class="controller-btn secondary-btn"
+                  id="bookingCancelBtn"
+                >
+                  Cancel
+                </button>
+                <button type="submit" class="controller-btn primary-btn">
+                  <i class="bi bi-calendar-check"></i> Create Booking
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Booking Details Modal -->
+        <div class="booking-details-modal" id="bookingDetailsModal">
+          <div
+            class="booking-details-backdrop"
+            id="bookingDetailsBackdrop"
+          ></div>
+          <div class="booking-details-dialog">
+            <div class="booking-details-header">
+              <div>
+                <span class="section-label">RESERVATION DETAILS</span>
+                <h2 id="detailBookingNumber"></h2>
+              </div>
+              <button
+                type="button"
+                class="food-modal-close"
+                id="bookingDetailsClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <div class="booking-details-body">
+              <div class="booking-detail-top">
+                <div>
+                  <span>Booking Status</span>
+                  <strong id="detailBookingStatus"></strong>
+                </div>
+                <div>
+                  <span>Created</span>
+                  <strong id="detailBookingCreated"></strong>
+                </div>
+              </div>
+
+              <div class="booking-detail-section">
+                <h3><i class="bi bi-person"></i> Guest Information</h3>
+
+                <div class="booking-detail-grid">
+                  <div class="detail-item">
+                    <span>Guest Name</span>
+                    <strong id="detailBookingGuest"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Phone</span>
+                    <strong id="detailBookingPhone"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Email</span>
+                    <strong id="detailBookingEmail"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Number of Guests</span>
+                    <strong id="detailBookingGuests"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="booking-detail-section">
+                <h3><i class="bi bi-door-open"></i> Room & Stay</h3>
+
+                <div class="booking-detail-grid">
+                  <div class="detail-item">
+                    <span>Room</span>
+                    <strong id="detailBookingRoom"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Room Type</span>
+                    <strong id="detailBookingRoomType"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Check-in</span>
+                    <strong id="detailBookingCheckIn"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Check-out</span>
+                    <strong id="detailBookingCheckOut"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Number of Nights</span>
+                    <strong id="detailBookingNights"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Price / Night</span>
+                    <strong id="detailBookingPrice"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="booking-detail-section">
+                <h3><i class="bi bi-credit-card"></i>Payment Information</h3>
+
+                <div class="booking-detail-grid">
+                  <div class="detail-item">
+                    <span>Payment Method</span>
+                    <strong id="detailBookingPayment"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Reference</span>
+                    <strong id="detailBookingReference"></strong>
+                  </div>
+
+                  <div class="detail-item booking-detail-total">
+                    <span>Total Amount</span>
+                    <strong id="detailBookingTotal"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="booking-detail-section">
+                <h3><i class="bi bi-chat-left-text"></i> Notes</h3>
+                <p class="booking-notes" id="detailBookingNotes"></p>
+              </div>
+            </div>
+
+            <div class="booking-details-actions">
+              <div class="booking-details-actions">
+                <button
+                  type="button"
+                  class="controller-btn secondary-btn"
+                  id="bookingDetailsPrintBtn"
+                >
+                  <i class="bi bi-printer"></i> Print
+                </button>
+                <button
+                  type="button"
+                  class="controller-btn secondary-btn"
+                  id="bookingDetailsCloseBtn"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT BOOKING MODAL -->
+        <div class="booking-edit-modal" id="bookingEditModal">
+          <div class="booking-edit-backdrop" id="bookingEditBackdrop"></div>
+          <div class="booking-edit-dialog">
+            <div class="booking-edit-header">
+              <div>
+                <span class="section-label">RESERVATION MANAGEMENT</span>
+                <h2>Edit Booking</h2>
+              </div>
+
+              <button
+                type="button"
+                class="food-modal-close"
+                id="bookingEditClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <form id="bookingEditForm">
+              <div class="booking-edit-body">
+                <div class="booking-edit-section">
+                  <h3>Guest Information</h3>
+
+                  <div class="booking-edit-grid">
+                    <div class="form-group">
+                      <label for="editBookingGuestName">Guest Name</label>
+                      <input type="text" id="editBookingGuestName" required />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="editBookingGuestPhone">Phone Number</label>
+                      <input type="tel" id="editBookingGuestPhone" required />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="editBookingGuestEmail">Email</label>
+                      <input type="email" id="editBookingGuestEmail" />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="editBookingGuestCount"
+                        >Number of Guests</label
+                      >
+                      <input
+                        type="number"
+                        id="editBookingGuestCount"
+                        min="1"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="booking-edit-section">
+                  <h3>Room & Stay</h3>
+
+                  <div class="booking-edit-grid">
+                    <div class="form-group">
+                      <label for="editBookingRoom">Room</label>
+                      <select id="editBookingRoom" required>
+                        <option
+                          value="101"
+                          data-type="deluxe"
+                          data-price="1500"
+                        >
+                          Room 101 — Deluxe
+                        </option>
+                        <option
+                          value="104"
+                          data-type="comfort"
+                          data-price="1000"
+                        >
+                          Room 104 — Comfort
+                        </option>
+                        <option
+                          value="106"
+                          data-type="comfort"
+                          data-price="1000"
+                        >
+                          Room 106 — Comfort
+                        </option>
+                        <option
+                          value="201"
+                          data-type="family"
+                          data-price="2000"
+                        >
+                          Room 201 — Family
+                        </option>
+                        <option
+                          value="203"
+                          data-type="family"
+                          data-price="2000"
+                        >
+                          Room 203 — Family
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="editBookingRoomPrice">Price / Night</label>
+                      <input type="text" id="editBookingRoomPrice" readonly />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="editBookingCheckIn">Check-in</label>
+                      <input type="date" id="editBookingCheckIn" required />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="editBookingCheckOut">Check-out</label>
+                      <input type="date" id="editBookingCheckOut" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="booking-edit-section">
+                  <h3>Payment & Notes</h3>
+
+                  <div class="booking-edit-grid">
+                    <div class="form-group">
+                      <label for="editBookingPaymentMethod"
+                        >Payment Method</label
+                      >
+                      <select id="editBookingPaymentMethod">
+                        <option value="">Select payment method</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="editBookingPaymentReference"
+                        >Payment Reference</label
+                      >
+                      <input type="text" id="editBookingPaymentReference" />
+                    </div>
+
+                    <div class="form-group full-width">
+                      <label for="editBookingNotes">Notes</label>
+                      <textarea id="editBookingNotes" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="booking-edit-total">
+                  <div>
+                    <span>Nights</span>
+                    <strong id="editBookingNights">0</strong>
+                  </div>
+
+                  <div>
+                    <span>Price / Night</span>
+                    <strong id="editBookingTotalPrice">ETB 0</strong>
+                  </div>
+
+                  <div class="edit-booking-grand-total">
+                    <span>Total</span>
+                    <strong id="editBookingGrandTotal">ETB 0</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="booking-edit-actions">
+                <button
+                  type="button"
+                  class="controller-btn secondary-btn"
+                  id="bookingEditCancelBtn"
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" class="controller-btn primary-btn">
+                  <i class="bi bi-check2"></i>
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Venues and hall pages -->
+
+        <section class="content-area management-page" id="venuesPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">VENUE MANAGEMENT</span>
+              <h2>Venues & Halls</h2>
+              <p>
+                Manage conference halls, wedding venues, capacity and
+                availability.
+              </p>
+            </div>
+            <button class="controller-btn primary-btn" id="addVenueBtn">
+              <i class="bi bi-plus-lg"></i> Add Venue
+            </button>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-building"></i>
+              </div>
+              <div>
+                <span>Total Venues</span>
+                <strong id="totalVenues"></strong>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <div>
+                <span>Available</span>
+                <strong id="availableVenues"></strong>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+              <div>
+                <span>Booked</span>
+                <strong id="bookedVenues"></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="management-panel">
+            <div class="management-toolbar">
+              <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input
+                  type="text"
+                  id="venueSearch"
+                  placeholder="Search venues..."
+                />
+              </div>
+
+              <select class="management-filter" id="venueCategoryFilter">
+                <option value="all">All Categories</option>
+                <option value="CONFERENCE">Conference</option>
+                <option value="WEDDING">Wedding & Events</option>
+                <option value="OUTDOOR">Outdoor Ceremony</option>
+                <option value="WORKSHOP">Workshop</option>
+                <option value="OTHER">Other</option>
+              </select>
+
+              <select class="management-filter" id="venueStatusFilter">
+                <option value="all">All Status</option>
+                <option value="AVAILABLE">Available</option>
+                <option value="BOOKED">Booked</option>
+                <option value="MAINTENANCE">Maintenance</option>
+              </select>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="management-table" id="venuesTable">
+                <thead>
+                  <tr>
+                    <th>Venue</th>
+                    <th>Category</th>
+                    <th>Capacity</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="venuesTableBody"></tbody>
+              </table>
+
+              <div
+                class="table-no-results"
+                id="venueNoResults"
+                style="display: none"
+              >
+                <i class="bi bi-building"></i>
+                <p>No venues found.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VENUE STATUS MODAL -->
+
+        <div class="venue-status-modal" id="venueStatusModal">
+          <div class="venue-status-backdrop" id="venueStatusBackdrop"></div>
+          <div class="venue-status-dialog">
+            <div class="venue-status-header">
+              <div>
+                <span class="content-label">VENUE MANAGEMENT</span>
+                <h3>Change Venue Status</h3>
+              </div>
+
+              <button
+                type="button"
+                class="food-modal-close"
+                id="venueStatusClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <div class="venue-status-content">
+              <div class="status-venue-info">
+                <span>Venue</span>
+                <strong id="statusVenueName"></strong>
+                <small id="statusVenueId"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="newVenueStatus">New Status</label>
+                <select id="newVenueStatus">
+                  <option value="available">Available</option>
+                  <option value="booked">Booked</option>
+                  <option value="maintenance">Maintenance</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="venue-status-actions">
+              <button
+                type="button"
+                class="controller-btn secondary-btn"
+                id="venueStatusCancelBtn"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                class="controller-btn primary-btn"
+                id="saveVenueStatusBtn"
+              >
+                <i class="bi bi-check-lg"></i>
+                Save Status
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VENUE DETAIL MODAL -->
+
+        <div class="venue-details-modal" id="venueDetailsModal">
+          <div class="venue-details-backdrop" id="venueDetailsBackdrop"></div>
+          <div class="venue-details-dialog">
+            <div class="venue-details-header">
+              <div>
+                <span class="content-label">VENUE INFORMATION</span>
+                <h3>Venue Details</h3>
+              </div>
+
+              <button
+                type="button"
+                class="food-modal-close"
+                id="venueDetailsClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <div class="venue-details-content">
+              <div class="venue-profile-top">
+                <div class="venue-large-icon" id="detailVenueIcon">
+                  <i class="bi bi-building"></i>
+                </div>
+
+                <div>
+                  <h3 id="detailVenueName"></h3>
+                  <span id="detailVenueId"></span>
+                </div>
+
+                <div class="venue-detail-status" id="detailVenueStatus">
+                  <span class="status-badge available-badge">
+                    <span></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="venue-detail-section">
+                <h4>Venue Information</h4>
+
+                <div class="venue-detail-grid">
+                  <div class="detail-item">
+                    <span>Category</span>
+                    <strong id="detailVenueCategory"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Capacity</span>
+                    <strong id="detailVenueCapacity"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Price</span>
+                    <strong id="detailVenuePrice"></strong>
+                  </div>
+
+                  <div class="detail-item">
+                    <span>Availability</span>
+                    <strong id="detailVenueAvailability"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-detail-section">
+                <h4>Facilities</h4>
+
+                <div class="venue-facilities" id="detailVenueFacilities"></div>
+              </div>
+
+              <div class="venue-detail-section">
+                <h4>Description</h4>
+
+                <p class="venue-description" id="detailVenueDescription"></p>
+              </div>
+            </div>
+
+            <div class="venue-details-actions">
+              <button
+                type="button"
+                class="controller-btn primary-btn"
+                id="venueDetailsCloseBtn"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VENUE ADD EDIT MODAL -->
+        <div class="venue-edit-modal" id="venueEditModal">
+          <div class="venue-edit-backdrop" id="venueEditBackdrop"></div>
+          <div class="venue-edit-dialog">
+            <div class="venue-edit-header">
+              <div>
+                <span class="content-label">VENUE MANAGEMENT</span>
+                <h3 id="venueEditModalTitle">Edit Venue</h3>
+              </div>
+              <button
+                type="button"
+                class="food-modal-close"
+                id="venueEditClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <form id="venueEditForm">
+              <div class="venue-edit-content">
+                <div class="venue-form-grid">
+                  <div class="form-group">
+                    <label for="editVenueName">Venue Name</label>
+                    <input type="text" id="editVenueName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="editVenueCategory">Category</label>
+                    <select id="editVenueCategory" required>
+                      <option value="">Select category</option>
+                      <option value="CONFERENCE">Conference</option>
+                      <option value="WEDDING">Wedding & Events</option>
+                      <option value="OUTDOOR">Outdoor Ceremony</option>
+                      <option value="WORKSHOP">Workshop</option>
+                      <option value="OTHER">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="editVenueCapacity">Capacity</label>
+                    <input
+                      type="number"
+                      id="editVenueCapacity"
+                      min="1"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="editVenuePrice">Price</label>
+                    <input type="number" id="editVenuePrice" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="editVenueStatus">Status</label>
+                    <select id="editVenueStatus" required>
+                      <option value="AVAILABLE">Available</option>
+                      <option value="BOOKED">Booked</option>
+                      <option value="MAINTENANCE">Maintenance</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label>Facilities</label>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr 1fr;
+                        gap: 8px;
+                        padding: 12px;
+                        background: rgba(255, 255, 255, 0.02);
+                        border: 1px solid var(--controller-border);
+                        border-radius: 8px;
+                      "
+                    >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="PROJECTOR"
+                        />
+                        Projector</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="SOUND_SYSTEM"
+                        />
+                        Sound System</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="MICROPHONE"
+                        />
+                        Microphone</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="STAGE"
+                        />
+                        Stage</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="WIFI"
+                        />
+                        Wi-Fi</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="CHAIRS"
+                        />
+                        Chairs</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="TABLES"
+                        />
+                        Tables</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="PRAYER_AREA"
+                        />
+                        Prayer Area</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="AC"
+                        />
+                        AC</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="CATERING"
+                        />
+                        Catering</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="PARKING"
+                        />
+                        Parking</label
+                      >
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="venueFacilities"
+                          value="WHEELCHAIR_ACCESSIBLE"
+                        />
+                        Wheelchair</label
+                      >
+                    </div>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="editVenueDescription">Description</label>
+                    <textarea
+                      id="editVenueDescription"
+                      rows="4"
+                      placeholder="Describe the venue..."
+                    ></textarea>
+                  </div>
+                  <div class="form-group full-width">
+                    <label>Venue Image</label>
+                    <input
+                      type="file"
+                      id="venueImageInput"
+                      accept="image/*"
+                      hidden
+                    />
+                    <div
+                      class="food-image-preview"
+                      id="venueImagePreview"
+                      style="height: 120px"
+                    >
+                      <i class="bi bi-cloud-arrow-up"></i>
+                      <span>Click to choose room image</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="venue-edit-actions">
+                <button
+                  type="button"
+                  class="controller-btn secondary-btn"
+                  id="venueEditCancelBtn"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="controller-btn primary-btn"
+                  id="saveVenueBtn"
+                >
+                  <i class="bi bi-check-lg"></i>
+                  <span id="saveVenueText">Save Venue</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!--venue/event booking managment  -->
+
+        <section class="content-area management-page" id="venueBookingsPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">EVENT BOOKING MANAGEMENT</span>
+              <h2>Venue Bookings</h2>
+              <p>Manage conference, wedding, and event venue reservations.</p>
+            </div>
+            <button
+              type="button"
+              class="controller-btn primary-btn"
+              id="addVenueBookingBtn"
+            >
+              <i class="bi bi-plus-lg"></i> New Venue Booking
+            </button>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+              <div>
+                <span>Total Events</span>
+                <strong id="totalVenueBookings"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+              <div>
+                <span>Pending</span>
+                <strong id="pendingVenueBookings"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <div>
+                <span>Confirmed</span>
+                <strong id="confirmedVenueBookings"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon"><i class="bi bi-cash-stack"></i></div>
+              <div>
+                <span>Revenue</span>
+                <strong id="venueBookingRevenue"></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="management-toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input
+                type="search"
+                id="venueBookingSearch"
+                placeholder="Search booking, customer or venue..."
+              />
+            </div>
+
+            <select class="management-filter" id="venueBookingStatusFilter">
+              <option value="all">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select class="management-filter" id="venueBookingCategoryFilter">
+              <option value="all">All Categories</option>
+              <option value="conference">Conference</option>
+              <option value="wedding">Wedding & Events</option>
+              <option value="workshop">Workshop</option>
+              <option value="outdoor">Outdoor</option>
+            </select>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-header">
+              <div>
+                <h3>Venue Reservations</h3>
+                <span id="venueBookingItemCount"></span>
+              </div>
+            </div>
+
+            <div class="food-table-wrapper">
+              <table class="management-table" id="venueBookingsTable">
+                <thead>
+                  <tr>
+                    <th>Booking</th>
+                    <th>Customer</th>
+                    <th>Venue</th>
+                    <th>Event Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="venueBookingsTableBody"></tbody>
+              </table>
+            </div>
+
+            <div
+              class="table-empty"
+              id="venueBookingNoResults"
+              style="display: none"
+            >
+              <i class="bi bi-calendar-x"></i>
+              <p>No venue bookings found.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW VENUE BOOKING MODAL -->
+
+        <div class="venue-booking-details-modal" id="venueBookingDetailsModal">
+          <div
+            class="venue-booking-details-backdrop"
+            id="venueBookingDetailsBackdrop"
+          ></div>
+          <div class="venue-booking-details-dialog">
+            <div class="venue-booking-details-header">
+              <div>
+                <span class="content-label">EVENT BOOKING</span>
+                <h3>Venue Booking Details</h3>
+              </div>
+              <button
+                type="button"
+                class="food-modal-close"
+                id="venueBookingDetailsClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <div class="venue-booking-details-content">
+              <div class="booking-detail-top">
+                <div class="booking-detail-number">
+                  <span>Booking Number</span>
+                  <strong id="detailVenueBookingNumber"></strong>
+                </div>
+                <div id="detailVenueBookingStatus"></div>
+              </div>
+
+              <div class="venue-booking-detail-grid">
+                <div class="detail-item">
+                  <span>Customer</span>
+                  <strong id="detailVenueBookingCustomer"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Phone</span>
+                  <strong id="detailVenueBookingPhone"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Email</span>
+                  <strong id="detailVenueBookingEmail"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Venue</span>
+                  <strong id="detailVenueBookingVenue"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Category</span>
+                  <strong id="detailVenueBookingCategory"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Event Type</span>
+                  <strong id="detailVenueBookingEventType"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Event Date</span>
+                  <strong id="detailVenueBookingDate"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Guests</span>
+                  <strong id="detailVenueBookingGuests"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Amount</span>
+                  <strong id="detailVenueBookingAmount"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Payment Method</span>
+                  <strong id="detailVenueBookingPayment"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Payment Reference</span>
+                  <strong id="detailVenueBookingReference"></strong>
+                </div>
+                <div class="detail-item">
+                  <span>Booking Created</span>
+                  <strong id="detailVenueBookingCreated"></strong>
+                </div>
+              </div>
+
+              <div class="venue-booking-detail-section">
+                <span>Notes</span>
+                <p id="detailVenueBookingNotes">No notes.</p>
+              </div>
+            </div>
+
+            <div class="venue-edit-actions">
+              <button
+                type="button"
+                class="controller-btn secondary-btn"
+                id="venueDetailsPrintBtn"
+              >
+                <i class="bi bi-printer"></i> Print
+              </button>
+              <button
+                type="button"
+                class="controller-btn secondary-btn"
+                id="venueBookingDetailsCloseBtn"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VENUE BOOKING CHANGE STATUS MODAL -->
+
+        <div class="venue-booking-status-modal" id="venueBookingStatusModal">
+          <div
+            class="venue-booking-status-backdrop"
+            id="venueBookingStatusBackdrop"
+          ></div>
+          <div class="venue-booking-status-dialog">
+            <div class="venue-booking-status-header">
+              <div>
+                <span class="content-label">EVENT BOOKING</span>
+                <h3>Change Booking Status</h3>
+              </div>
+
+              <button
+                type="button"
+                class="food-modal-close"
+                id="venueBookingStatusClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <div class="venue-booking-status-content">
+              <div class="status-booking-info">
+                <span>Booking</span>
+                <strong id="statusVenueBookingNumber"></strong>
+                <small id="statusVenueBookingCustomer"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="newVenueBookingStatus">New Status</label>
+                <select id="newVenueBookingStatus">
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="venue-edit-actions">
+              <button
+                type="button"
+                class="controller-btn secondary-btn"
+                id="venueBookingStatusCancelBtn"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                class="controller-btn primary-btn"
+                id="saveVenueBookingStatusBtn"
+              >
+                <i class="bi bi-check-lg"></i>
+                Save Status
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN NEW VENUE BOOKING MODAL -->
+        <div class="venue-booking-edit-modal" id="adminVenueBookingModal">
+          <div
+            class="venue-booking-edit-backdrop"
+            id="adminVenueBookingBackdrop"
+          ></div>
+          <div class="venue-booking-edit-dialog">
+            <div class="venue-booking-edit-header">
+              <div>
+                <span class="content-label">EVENT BOOKING MANAGEMENT</span>
+                <h3>New Venue Booking</h3>
+              </div>
+              <button
+                type="button"
+                class="food-modal-close"
+                id="adminVenueBookingClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <form id="adminVenueBookingForm">
+              <div class="venue-booking-edit-content">
+                <div class="venue-booking-form-grid">
+                  <div class="form-group">
+                    <label for="adminVenueCustomer">Customer Name</label>
+                    <input type="text" id="adminVenueCustomer" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="adminVenuePhone">Phone Number</label>
+                    <input type="tel" id="adminVenuePhone" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="adminVenueEmail">Email</label>
+                    <input type="email" id="adminVenueEmail" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="adminVenueSelect">Venue (Available Only)</label>
+                    <select id="adminVenueSelect" required>
+                      <option value="">Select a venue</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="adminVenueEventType">Event Type</label>
+                    <input
+                      type="text"
+                      id="adminVenueEventType"
+                      placeholder="Wedding, Conference..."
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="adminVenueEventDate">Event Date</label>
+                    <input type="date" id="adminVenueEventDate" required />
+                  </div>
+                  <p
+                    id="venueAvailabilityMessage"
+                    style="
+                      font-size: 13px;
+                      margin-top: 5px;
+                      display: none;
+                      font-weight: 500;
+                    "
+                  ></p>
+
+                  <div class="form-group">
+                    <label for="adminVenuePayment">Payment Method</label>
+                    <select id="adminVenuePayment" required>
+                      <option value="">Select payment method</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="adminVenueReference">Payment Reference</label>
+                    <input type="text" id="adminVenueReference" />
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="adminVenueNotes">Notes</label>
+                    <textarea id="adminVenueNotes" rows="3"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-edit-actions">
+                <button
+                  type="button"
+                  class="controller-btn secondary-btn"
+                  id="adminVenueCancelBtn"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="controller-btn primary-btn"
+                  id="adminVenueSaveBtn"
+                >
+                  <i class="bi bi-check-lg"></i> Create Booking
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- CUSTEMOR PAGE -->
+        <section class="content-area management-page" id="customersPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">CUSTOMER MANAGEMENT</span>
+              <h2>Customers</h2>
+              <p>Manage hotel customers and their contact information.</p>
+            </div>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon"><i class="bi bi-people"></i></div>
+              <div>
+                <span>Total Customers</span>
+                <strong id="totalCustomers"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon"><i class="bi bi-person-check"></i></div>
+              <div>
+                <span>Active Customers</span>
+                <strong id="activeCustomers"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon"><i class="bi bi-cart-check"></i></div>
+              <div>
+                <span>Food Customers</span>
+                <strong id="foodCustomers"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon"><i class="bi bi-building"></i></div>
+              <div>
+                <span>Hotel Customer</span>
+                <strong id="hotelCustomers"></strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon"><i class="bi bi-building"></i></div>
+              <div>
+                <span>Venue Customer</span>
+                <strong id="venueCustomers"></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="management-panel">
+            <div class="management-toolbar">
+              <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input
+                  type="text"
+                  id="customerSearch"
+                  placeholder="Search customers..."
+                />
+              </div>
+              <select class="management-filter" id="customerTypeFilter">
+                <option value="all">All Customers</option>
+                <option value="food">Food Customer</option>
+                <option value="hotel">Hotel Guest</option>
+                <option value="venue">Venue Customer</option>
+              </select>
+              <select class="management-filter" id="customerStatusFilter">
+                <option value="all">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="management-table" id="customersTable">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Type</th>
+                    <th>Orders / Bookings</th>
+                    <th>Last Activity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+
+              <div
+                class="table-no-results"
+                id="customerNoResults"
+                style="display: none"
+              >
+                <i class="bi bi-people"></i>
+                <p>No customers found.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customer veiw detail modal -->
+        <div class="customer-details-modal" id="customerDetailsModal">
+          <div
+            class="customer-details-backdrop"
+            id="customerDetailsBackdrop"
+          ></div>
+          <div class="customer-details-dialog">
+            <div class="customer-details-header">
+              <div>
+                <span class="content-label">CUSTOMER INFORMATION</span>
+                <h3>Customer Details</h3>
+              </div>
+              <button
+                type="button"
+                class="food-modal-close"
+                id="customerDetailsClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <div class="customer-details-content">
+              <div class="customer-profile-top">
+                <div>
+                  <h3 id="custemorCustomerName"></h3>
+                  <span id="detailCustomerId"></span>
+                </div>
+                <div class="customer-detail-status" id="detailCustomerStatus">
+                  <span class="status-badge active-badge">
+                    <span></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="customer-detail-section">
+                <h4>Contact Information</h4>
+                <div class="customer-detail-grid">
+                  <div class="detail-item">
+                    <span>Phone</span>
+                    <strong id="customerCustomerPhone"></strong>
+                  </div>
+                  <div class="detail-item">
+                    <span>Email</span>
+                    <strong id="detailCustomerEmail"></strong>
+                  </div>
+                  <div class="detail-item">
+                    <span>Customer Type</span>
+                    <strong id="detailCustomerType"></strong>
+                  </div>
+                  <div class="detail-item">
+                    <span>Last Activity</span>
+                    <strong id="detailCustomerActivity"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="customer-detail-section">
+                <h4>Activity Summary</h4>
+                <div class="customer-activity-grid">
+                  <div class="customer-activity-card">
+                    <i class="bi bi-receipt"></i>
+                    <span>Orders / Bookings</span>
+                    <strong id="detailCustomerActivities"></strong>
+                  </div>
+                  <div class="customer-activity-card">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>Customer Since</span>
+                    <strong id="detailCustomerSince"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="customer-detail-section">
+                <h4>Notes</h4>
+                <p class="customer-notes" id="detailCustomerNotes"></p>
+              </div>
+            </div>
+
+            <div class="customer-details-actions">
+              <button
+                type="button"
+                class="controller-btn primary-btn"
+                id="customerDetailsCloseBtn"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MESSAGES PAGE -->
+        <section class="content-area management-page" id="messagesPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">CONTACT MESSAGES</span>
+              <h2>Inbox</h2>
+              <p>
+                Read and manage messages sent from the website contact form.
+              </p>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon"><i class="bi bi-envelope"></i></div>
+              <div>
+                <span>Total Messages</span>
+                <strong id="totalMessages">0</strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-envelope-open"></i>
+              </div>
+              <div>
+                <span>Unread</span>
+                <strong id="unreadMessages">0</strong>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-icon"><i class="bi bi-reply"></i></div>
+              <div>
+                <span>Replied</span>
+                <strong id="repliedMessages">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="management-panel">
+            <div class="management-toolbar">
+              <div class="search-box">
+                <i class="bi bi-search"></i>
+                <input
+                  type="text"
+                  id="messageSearch"
+                  placeholder="Search by name, phone or subject..."
+                />
+              </div>
+              <select class="management-filter" id="messageStatusFilter">
+                <option value="all">All Status</option>
+                <option value="UNREAD">Unread</option>
+                <option value="READ">Read</option>
+                <option value="REPLIED">Replied</option>
+              </select>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="management-table" id="messagesTable">
+                <thead>
+                  <tr>
+                    <th>Sender</th>
+                    <th>Contact</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="messagesTableBody"></tbody>
+              </table>
+
+              <div
+                class="table-no-results"
+                id="messageNoResults"
+                style="display: none"
+              >
+                <i class="bi bi-envelope-x"></i>
+                <p>No messages found.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MESSAGE DETAILS MODAL -->
+        <div class="message-modal" id="messageModal">
+          <div class="message-modal-backdrop" id="messageBackdrop"></div>
+          <div class="message-modal-dialog">
+            <button type="button" class="modal-close" id="messageModalClose">
+              <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="message-modal-header">
+              <h3>Message Details</h3>
+            </div>
+
+            <div class="message-sender-info">
+              <strong id="msgDetailName"></strong>
+              <div class="message-sender-contact">
+                <span id="msgDetailPhone"></span> |
+                <span id="msgDetailEmail"></span>
+              </div>
+              <p id="msgDetailDate"></p>
+            </div>
+
+            <div class="message-subject">
+              <span>Subject</span>
+              <strong id="msgDetailSubject"></strong>
+            </div>
+
+            <div class="message-body">
+              <p id="msgDetailMessage"></p>
+            </div>
+
+            <div class="venue-edit-actions">
+              <button
+                type="button"
+                class="controller-btn primary-btn"
+                id="msgReplyBtn"
+              >
+                <i class="bi bi-reply"></i> Reply via Email
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAFF PAGE -->
+        <section class="content-area management-page" id="staffPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">STAFF MANAGEMENT</span>
+              <h2>Staff</h2>
+              <p>
+                Manage hotel staff accounts, roles, passwords and access status.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="controller-btn primary-btn"
+              id="addStaffBtn"
+            >
+              <i class="bi bi-person-plus"></i> Add Staff
+            </button>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <div>
+                <span>Total Staff</span>
+                <strong id="totalStaff"></strong>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-person-check"></i>
+              </div>
+              <div>
+                <span>Admins</span>
+                <strong id="adminStaff"></strong>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-person-workspace"></i>
+              </div>
+              <div>
+                <span>Chiefs</span>
+                <strong id="chiefStaff"></strong>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-icon">
+                <i class="bi bi-person-badge"></i>
+              </div>
+              <div>
+                <span>Receptionists</span>
+                <strong id="receptionistStaff"></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="management-toolbar">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input
+                type="text"
+                id="staffSearch"
+                placeholder="Search staff..."
+              />
+            </div>
+
+            <select class="management-filter" id="staffRoleFilter">
+              <option value="all">All Roles</option>
+              <option value="admin">Admin</option>
+              <option value="chief">Chief / Chef</option>
+              <option value="receptionist">Receptionist</option>
+            </select>
+
+            <select class="management-filter" id="staffStatusFilter">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="table-container">
+            <table class="management-table" id="staffTable">
+              <thead>
+                <tr>
+                  <th>Staff</th>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staffTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="staffItemCount"></span>
+            <span id="staffNoResults" style="display: none"
+              >No staff found.</span
+            >
+          </div>
+        </section>
+
+        <!-- STAFF DETAIL MODAL -->
+
+        <div class="staff-details-modal" id="staffDetailsModal">
+          <div class="staff-details-backdrop" id="staffDetailsBackdrop"></div>
+          <div class="staff-details-dialog">
+            <div class="staff-details-header">
+              <div>
+                <span class="content-label">STAFF MANAGEMENT</span>
+                <h3>Staff Details</h3>
+              </div>
+              <button
+                type="button"
+                class="food-modal-close"
+                id="staffDetailsClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <div class="staff-details-content">
+              <div class="staff-details-profile">
+                <div class="staff-details-avatar" id="detailStaffAvatar">
+                  <i class="bi bi-person"></i>
+                </div>
+                <div>
+                  <strong id="detailStaffName"></strong>
+                  <small id="detailStaffId"></small>
+                </div>
+              </div>
+
+              <div class="staff-details-grid">
+                <div class="staff-detail-item">
+                  <span>Username</span>
+                  <strong id="detailStaffUsername"></strong>
+                </div>
+
+                <div class="staff-detail-item">
+                  <span>Role</span>
+                  <strong id="detailStaffRole"></strong>
+                </div>
+
+                <div class="staff-detail-item">
+                  <span>Phone</span>
+                  <strong id="detailStaffPhone"></strong>
+                </div>
+
+                <div class="staff-detail-item">
+                  <span>Email</span>
+                  <strong id="detailStaffEmail"></strong>
+                </div>
+
+                <div class="staff-detail-item">
+                  <span>Status</span>
+                  <strong id="detailStaffStatus"></strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="venue-edit-actions">
+              <button
+                type="button"
+                class="controller-btn secondary-btn"
+                id="staffDetailsCloseBtn"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAFF ADD/EDIT MODAL -->
+
+        <div class="staff-edit-modal" id="staffEditModal">
+          <div class="staff-edit-backdrop" id="staffEditBackdrop"></div>
+          <div class="staff-edit-dialog">
+            <div class="staff-edit-header">
+              <div>
+                <span class="content-label">STAFF MANAGEMENT</span>
+                <h3 id="staffEditModalTitle">Manage Staff</h3>
+              </div>
+              <button
+                type="button"
+                class="food-modal-close"
+                id="staffEditClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <form id="staffEditForm">
+              <div class="staff-edit-content">
+                <div class="staff-form-grid">
+                  <div class="staff-form-group">
+                    <label for="editStaffName">Full Name</label>
+                    <input
+                      type="text"
+                      id="editStaffName"
+                      placeholder="Enter full name"
+                      required
+                    />
+                  </div>
+
+                  <div class="staff-form-group">
+                    <label for="editStaffUsername">Username</label>
+                    <input
+                      type="text"
+                      id="editStaffUsername"
+                      placeholder="Enter username"
+                      required
+                    />
+                  </div>
+
+                  <div class="staff-form-group">
+                    <label for="editStaffPhone">Phone Number</label>
+                    <input
+                      type="tel"
+                      id="editStaffPhone"
+                      placeholder="Enter phone number"
+                      required
+                    />
+                  </div>
+
+                  <div class="staff-form-group">
+                    <label for="editStaffEmail">Email</label>
+                    <input
+                      type="email"
+                      id="editStaffEmail"
+                      placeholder="Enter email address"
+                    />
+                  </div>
+
+                  <div class="staff-form-group">
+                    <label for="editStaffRole">Role</label>
+                    <select id="editStaffRole" required>
+                      <option value="">Select role</option>
+                      <option value="admin">Admin</option>
+                      <option value="chief">Chief / Chef</option>
+                      <option value="receptionist">Receptionist</option>
+                    </select>
+                  </div>
+
+                  <div class="staff-form-group">
+                    <label for="editStaffStatus">Status</label>
+                    <select id="editStaffStatus" required>
+                      <option value="active">Active</option>
+                      <option value="inactive">Inactive</option>
+                    </select>
+                  </div>
+
+                  <div class="staff-form-group full-width">
+                    <label for="editStaffPassword">New Password</label>
+                    <div class="password-field">
+                      <input
+                        type="password"
+                        id="editStaffPassword"
+                        placeholder="Leave empty to keep current password"
+                        autocomplete="new-password"
+                      />
+                      <button
+                        type="button"
+                        class="password-toggle"
+                        id="toggleEditStaffPassword"
+                        title="Show password"
+                      >
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
+                    <!-- <small class="password-help">
+                      Leave this field empty if you do not want to change the
+                      password.
+                    </small> -->
+                  </div>
+
+                  <div class="staff-form-group full-width">
+                    <label for="editStaffConfirmPassword"
+                      >Confirm The Password</label
+                    >
+                    <div class="password-field">
+                      <input
+                        type="password"
+                        id="editStaffConfirmPassword"
+                        placeholder="Confirm the password"
+                        autocomplete="new-password"
+                      />
+                      <button
+                        type="button"
+                        class="password-toggle"
+                        id="toggleEditStaffConfirmPassword"
+                        title="Show password"
+                      >
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-edit-actions">
+                <button
+                  type="button"
+                  class="controller-btn secondary-btn"
+                  id="staffEditCancelBtn"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  class="controller-btn primary-btn"
+                  id="saveStaffBtn"
+                >
+                  <i class="bi bi-check-lg"></i>
+                  <span id="saveStaffText"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <!-- STAFF STATUS MODAL -->
+        <div class="staff-status-modal" id="staffStatusModal">
+          <div class="staff-status-backdrop" id="staffStatusBackdrop"></div>
+          <div class="staff-status-dialog">
+            <div class="staff-status-header">
+              <div>
+                <span class="content-label">STAFF MANAGEMENT</span>
+                <h3>Change Staff Status</h3>
+              </div>
+              <button
+                type="button"
+                class="food-modal-close"
+                id="staffStatusClose"
+              >
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <div class="staff-status-content">
+              <div class="staff-status-info">
+                <strong id="statusStaffName">Staff Name</strong>
+                <span id="statusStaffId">STF-001</span>
+              </div>
+
+              <div class="staff-form-group">
+                <label for="newStaffStatus">Staff Status</label>
+                <select id="newStaffStatus" class="staff-status-select">
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="venue-edit-actions">
+              <button
+                type="button"
+                class="controller-btn secondary-btn"
+                id="staffStatusCancelBtn"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                class="controller-btn primary-btn"
+                id="saveStaffStatusBtn"
+              >
+                <i class="bi bi-check-lg"></i>
+                Save Status
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORT PAGE -->
+        <section class="content-area management-page" id="reportsPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">REPORTS & ANALYTICS</span>
+              <h2>Reports</h2>
+              <p class="page-header-text">
+                Analyze hotel performance, bookings, orders and venue activity.
+              </p>
+            </div>
+          </div>
+          <div class="report-filter-card">
+            <div class="report-filter-header">
+              <div>
+                <span class="report-filter-title">Report Period</span>
+                <small>Select the period you want to analyze.</small>
+              </div>
+              <button
+                type="button"
+                class="controller-btn print-btn secondary-btn"
+                id="printReportBtn"
+              >
+                <i class="bi bi-printer"></i>
+                Print Report
+              </button>
+            </div>
+
+            <div class="report-filter-grid">
+              <div class="report-form-group">
+                <label for="reportPeriod">Period</label>
+                <select id="reportPeriod">
+                  <option value="today">Today</option>
+                  <option value="week">This Week</option>
+                  <option value="month" selected>This Month</option>
+                  <option value="year">This Year</option>
+                  <option value="custom">Custom Range</option>
+                </select>
+              </div>
+
+              <div
+                class="report-form-group custom-report-date"
+                id="customReportStartField"
+              >
+                <label for="reportStartDate">Start Date</label>
+                <input type="date" id="reportStartDate" />
+              </div>
+
+              <div
+                class="report-form-group custom-report-date"
+                id="customReportEndField"
+              >
+                <label for="reportEndDate">End Date</label>
+                <input type="date" id="reportEndDate" />
+              </div>
+            </div>
+
+            <div class="report-period-display">
+              <i class="bi bi-calendar3"></i>
+              <span id="reportPeriodText">Current Month</span>
+            </div>
+          </div>
+
+          <!-- Revenue Summary -->
+          <div class="report-section">
+            <div class="report-section-header">
+              <div>
+                <span class="content-label">REVENUE</span>
+                <h3>Revenue Summary</h3>
+              </div>
+            </div>
+
+            <div class="summary-grid report-summary-grid">
+              <div class="summary-card">
+                <div class="summary-icon">
+                  <i class="bi bi-cash-stack"></i>
+                </div>
+                <div>
+                  <span>Total Revenue</span>
+                  <strong id="reportTotalRevenue"></strong>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-icon">
+                  <i class="bi bi-basket"></i>
+                </div>
+                <div>
+                  <span>Food Revenue</span>
+                  <strong id="reportFoodRevenue"></strong>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-icon">
+                  <i class="bi bi-door-open"></i>
+                </div>
+                <div>
+                  <span>Room Revenue</span>
+                  <strong id="reportRoomRevenue"></strong>
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-icon">
+                  <i class="bi bi-building"></i>
+                </div>
+                <div>
+                  <span>Venue Revenue</span>
+                  <strong id="reportVenueRevenue"></strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Food & Orders -->
+          <div class="report-section">
+            <div class="report-section-header">
+              <div>
+                <span class="content-label">FOOD & ORDERS</span>
+                <h3>Food & Order Report</h3>
+              </div>
+            </div>
+
+            <div class="report-card-grid">
+              <div class="report-card">
+                <span>Total Orders</span>
+                <strong id="reportTotalOrders"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Completed</span>
+                <strong id="reportCompletedOrders"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Cancelled</span>
+                <strong id="reportCancelledOrders"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Processing</span>
+                <strong id="reportProcessingOrders"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Food Revenue</span>
+                <strong id="reportFoodOrdersRevenue"></strong>
+              </div>
+            </div>
+
+            <div class="report-detail-grid">
+              <div class="report-panel">
+                <div class="report-panel-header">
+                  <h4>Orders by Type</h4>
+                </div>
+
+                <div class="report-list">
+                  <div class="report-list-row">
+                    <span>Delivery</span>
+                    <strong id="reportDeliveryOrders"></strong>
+                  </div>
+                  <div class="report-list-row">
+                    <span>Pickup</span>
+                    <strong id="reportPickupOrders"></strong>
+                  </div>
+                  <div class="report-list-row">
+                    <span>Dine-in</span>
+                    <strong id="reportDineInOrders"></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="report-panel">
+                <div class="report-panel-header">
+                  <h4>Top Food Items</h4>
+                </div>
+
+                <div class="report-list" id="reportTopFoods">
+                  <div class="report-list-row">
+                    <span>No data available</span>
+                    <strong></strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rooms & Bookings -->
+          <div class="report-section">
+            <div class="report-section-header">
+              <div>
+                <span class="content-label">ROOMS & BOOKINGS</span>
+                <h3>Room Booking Report</h3>
+              </div>
+            </div>
+
+            <div class="report-card-grid">
+              <div class="report-card">
+                <span>Total Bookings</span>
+                <strong id="reportTotalBookings"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Confirmed</span>
+                <strong id="reportConfirmedBookings"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Cancelled</span>
+                <strong id="reportCancelledBookings"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Checked-in</span>
+                <strong id="reportCheckedInBookings"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Checked-out</span>
+                <strong id="reportCheckedOutBookings"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Booking Revenue</span>
+                <strong id="reportBookingRevenue"></strong>
+              </div>
+            </div>
+
+            <div class="report-panel">
+              <div class="report-panel-header">
+                <h4>Bookings by Room Type</h4>
+              </div>
+
+              <div class="report-table-wrapper">
+                <table class="management-table report-table">
+                  <thead>
+                    <tr>
+                      <th>Room Type</th>
+                      <th>Total Booked</th>
+                      <th>Cancelled</th>
+                      <th>Revenue</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportRoomTypeBody">
+                    <tr>
+                      <td><strong>Total</strong></td>
+                      <td><strong id="reportRoomTypeTotal"></strong></td>
+                      <td><strong id="reportRoomTypeCancelled"></strong></td>
+                      <td><strong id="reportRoomTypeRevenue"></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Venues & Events -->
+          <div class="report-section">
+            <div class="report-section-header">
+              <div>
+                <span class="content-label">VENUES & EVENTS</span>
+                <h3>Venue & Event Report</h3>
+              </div>
+            </div>
+
+            <div class="report-card-grid">
+              <div class="report-card">
+                <span>Total Events</span>
+                <strong id="reportTotalEvents"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Confirmed</span>
+                <strong id="reportConfirmedEvents"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Cancelled</span>
+                <strong id="reportCancelledEvents"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Completed</span>
+                <strong id="reportCompletedEvents"></strong>
+              </div>
+
+              <div class="report-card">
+                <span>Venue Revenue</span>
+                <strong id="reportEventRevenue"></strong>
+              </div>
+            </div>
+
+            <div class="report-detail-grid">
+              <div class="report-panel">
+                <div class="report-panel-header">
+                  <h4>Events by Category</h4>
+                </div>
+
+                <div class="report-list">
+                  <div class="report-list-row">
+                    <span>Conference</span>
+                    <strong id="reportConferenceEvents"></strong>
+                  </div>
+                  <div class="report-list-row">
+                    <span>Wedding & Events</span>
+                    <strong id="reportWeddingEvents"></strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTING PAGE -->
+        <section class="content-area management-page" id="settingsPage">
+          <div class="management-header">
+            <div>
+              <span class="content-label">SYSTEM SETTINGS</span>
+              <h1>Settings</h1>
+              <p class="page-header-text">
+                Manage hotel information, orders, payments, bookings and system
+                preferences.
+              </p>
+            </div>
+          </div>
+          <div class="settings-layout">
+            <aside class="settings-sidebar">
+              <button
+                type="button"
+                class="settings-nav-item active"
+                data-settings-tab="hotel"
+              >
+                <i class="bi bi-building"></i>
+                <span>Hotel Information</span>
+              </button>
+
+              <button
+                type="button"
+                class="settings-nav-item"
+                data-settings-tab="contact"
+              >
+                <i class="bi bi-telephone"></i>
+                <span>Contact & Location</span>
+              </button>
+
+              <button
+                type="button"
+                class="settings-nav-item"
+                data-settings-tab="orders"
+              >
+                <i class="bi bi-cart-check"></i>
+                <span>Order Settings</span>
+              </button>
+
+              <button
+                type="button"
+                class="settings-nav-item"
+                data-settings-tab="payments"
+              >
+                <i class="bi bi-wallet2"></i>
+                <span>Payment Methods</span>
+              </button>
+
+              <button
+                type="button"
+                class="settings-nav-item"
+                data-settings-tab="bookings"
+              >
+                <i class="bi bi-calendar-check"></i>
+                <span>Booking Settings</span>
+              </button>
+
+              <button
+                type="button"
+                class="settings-nav-item"
+                data-settings-tab="notifications"
+              >
+                <i class="bi bi-bell"></i>
+                <span>Notifications</span>
+              </button>
+            </aside>
+
+            <div class="settings-content">
+              <!-- HOTEL INFORMATION -->
+              <div class="settings-panel active" data-settings-panel="hotel">
+                <div class="settings-panel-header">
+                  <div>
+                    <h3>Hotel Information</h3>
+                    <p>
+                      Basic information displayed throughout the hotel system.
+                    </p>
+                  </div>
+                  <i class="bi bi-building"></i>
+                </div>
+
+                <div class="settings-form-grid">
+                  <div class="settings-form-group">
+                    <label for="settingHotelName">Hotel Name</label>
+                    <input
+                      type="text"
+                      id="settingHotelName"
+                      value="Berekah Hotel"
+                    />
+                  </div>
+
+                  <div class="settings-form-group">
+                    <label for="settingHotelTagline">Tagline</label>
+                    <input
+                      type="text"
+                      id="settingHotelTagline"
+                      value="Comfort, Taste & Hospitality"
+                    />
+                  </div>
+
+                  <div class="settings-form-group">
+                    <label for="settingHotelEmail">Email</label>
+                    <input
+                      type="email"
+                      id="settingHotelEmail"
+                      value="info@berekahhotel.com"
+                    />
+                  </div>
+
+                  <div class="settings-form-group">
+                    <label for="settingHotelPhone">Phone</label>
+                    <input
+                      type="tel"
+                      id="settingHotelPhone"
+                      value="0932173857"
+                    />
+                  </div>
+
+                  <div class="settings-form-group full-width">
+                    <label for="settingHotelDescription"
+                      >Hotel Description</label
+                    >
+                    <textarea id="settingHotelDescription" rows="4">
+                    Berekah Hotel provides comfortable accommodation, quality food, event venues and professional hospitality services.</textarea
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- CONTACT -->
+              <div class="settings-panel" data-settings-panel="contact">
+                <div class="settings-panel-header">
+                  <div>
+                    <h3>Contact & Location</h3>
+                    <p>Manage the hotel's contact and location information.</p>
+                  </div>
+                  <i class="bi bi-geo-alt"></i>
+                </div>
+
+                <div class="settings-form-grid">
+                  <div class="settings-form-group full-width">
+                    <label for="settingAddress">Address</label>
+                    <input
+                      type="text"
+                      id="settingAddress"
+                      value="Addis Ababa, Ethiopia"
+                    />
+                  </div>
+
+                  <div class="settings-form-group">
+                    <label for="settingCity">City</label>
+                    <input type="text" id="settingCity" value="Addis Ababa" />
+                  </div>
+
+                  <div class="settings-form-group">
+                    <label for="settingCountry">Country</label>
+                    <input type="text" id="settingCountry" value="Ethiopia" />
+                  </div>
+
+                  <div class="settings-form-group">
+                    <label for="settingWhatsApp">WhatsApp</label>
+                    <input type="tel" id="settingWhatsApp" value="0932173857" />
+                  </div>
+
+                  <div class="settings-form-group">
+                    <label for="settingTelegram">Telegram</label>
+                    <input
+                      type="text"
+                      id="settingTelegram"
+                      value="@Abdul_fetah"
+                    />
+                  </div>
+
+                  <div class="settings-form-group full-width">
+                    <label for="settingMapLink">Google Maps Link</label>
+                    <input
+                      type="url"
+                      id="settingMapLink"
+                      placeholder="https://maps.google.com/..."
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- ORDERS -->
+              <div class="settings-panel" data-settings-panel="orders">
+                <div class="settings-panel-header">
+                  <div>
+                    <h3>Order Settings</h3>
+                    <p>Configure food ordering and delivery behavior.</p>
+                  </div>
+                  <i class="bi bi-cart-check"></i>
+                </div>
+
+                <div class="settings-option-list">
+                  <div class="settings-option">
+                    <div>
+                      <strong>Accept Food Orders</strong>
+                      <span>Allow customers to place food orders.</span>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" id="settingAcceptOrders" checked />
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-option">
+                    <div>
+                      <strong>Delivery Orders</strong>
+                      <span>Allow customers to select delivery.</span>
+                    </div>
+                    <label class="settings-switch">
+                      <input
+                        type="checkbox"
+                        id="settingDeliveryOrders"
+                        checked
+                      />
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-option">
+                    <div>
+                      <strong>Pickup Orders</strong>
+                      <span>Allow customers to select pickup.</span>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" id="settingPickupOrders" checked />
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-option">
+                    <div>
+                      <strong>Dine-in Orders</strong>
+                      <span>Allow customers to place dine-in orders.</span>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" id="settingDineInOrders" checked />
+                      <span></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="settings-form-grid settings-margin-top">
+                  <div class="settings-form-group">
+                    <label for="settingMinOrder">Minimum Order Amount</label>
+                    <input
+                      type="number"
+                      id="settingMinOrder"
+                      value="0"
+                      min="0"
+                    />
+                  </div>
+
+                  <div class="settings-form-group">
+                    <label for="settingMaxDeliveryDistance"
+                      >Maximum Delivery Distance (KM)</label
+                    >
+                    <input
+                      type="number"
+                      id="settingMaxDeliveryDistance"
+                      value="20"
+                      min="1"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- PAYMENTS -->
+              <div class="settings-panel" data-settings-panel="payments">
+                <div class="settings-panel-header">
+                  <div>
+                    <h3>Payment Methods</h3>
+                    <p>Manage the payment options available to customers.</p>
+                  </div>
+                  <i class="bi bi-wallet2"></i>
+                </div>
+
+                <div class="settings-option-list" id="adminPaymentMethodList">
+                  <!-- Populated by JS -->
+                </div>
+
+                <!-- Hidden form to Add New Method -->
+                <div
+                  style="
+                    padding: 20px;
+                    border-top: 1px solid var(--controller-border);
+                  "
+                >
+                  <h4 style="margin-bottom: 15px; font-size: 14px">
+                    Add New Payment Method
+                  </h4>
+                  <div class="settings-form-grid">
+                    <div class="settings-form-group">
+                      <label>Code (e.g. MPESA)</label>
+                      <input
+                        type="text"
+                        id="newPmCode"
+                        placeholder="MPESA"
+                        required
+                      />
+                    </div>
+                    <div class="settings-form-group">
+                      <label>Label (e.g. M-Pesa)</label>
+                      <input
+                        type="text"
+                        id="newPmLabel"
+                        placeholder="M-Pesa"
+                        required
+                      />
+                    </div>
+                    <div class="settings-form-group">
+                      <label>Account Number</label>
+                      <input
+                        type="text"
+                        id="newPmAccount"
+                        placeholder="0912345678"
+                        required
+                      />
+                    </div>
+                    <div class="settings-form-group full-width">
+                      <button
+                        type="button"
+                        class="primary-action"
+                        id="addPaymentMethodBtn"
+                      >
+                        <i class="bi bi-plus-lg"></i> Add Payment Method
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BOOKINGS -->
+              <div class="settings-panel" data-settings-panel="bookings">
+                <div class="settings-panel-header">
+                  <div>
+                    <h3>Booking Settings</h3>
+                    <p>Configure rooms and venue reservation behavior.</p>
+                  </div>
+                  <i class="bi bi-calendar-check"></i>
+                </div>
+
+                <div class="settings-option-list">
+                  <div class="settings-option">
+                    <div>
+                      <strong>Accept Room Bookings</strong>
+                      <span>Allow customers to reserve guest rooms.</span>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" id="settingRoomBookings" checked />
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-option">
+                    <div>
+                      <strong>Accept Venue Bookings</strong>
+                      <span>Allow customers to request event venues.</span>
+                    </div>
+                    <label class="settings-switch">
+                      <input
+                        type="checkbox"
+                        id="settingVenueBookings"
+                        checked
+                      />
+                      <span></span>
+                    </label>
+                  </div>
+
+                </div>
+
+                <div class="settings-form-grid settings-margin-top">
+                  <div class="settings-form-group">
+                    <label for="settingCheckInTime">Check-in Time</label>
+                    <input type="time" id="settingCheckInTime" value="14:00" />
+                  </div>
+
+                  <div class="settings-form-group">
+                    <label for="settingCheckOutTime">Check-out Time</label>
+                    <input type="time" id="settingCheckOutTime" value="12:00" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- NOTIFICATIONS -->
+              <div class="settings-panel" data-settings-panel="notifications">
+                <div class="settings-panel-header">
+                  <div>
+                    <h3>Notifications</h3>
+                    <p>Choose which system notifications should be enabled.</p>
+                  </div>
+                  <i class="bi bi-bell"></i>
+                </div>
+
+                <div class="settings-option-list">
+                  <div class="settings-option">
+                    <div>
+                      <strong>New Food Order</strong>
+                      <span
+                        >Notify staff when a new food order is received.</span
+                      >
+                    </div>
+                    <label class="settings-switch">
+                      <input
+                        type="checkbox"
+                        id="settingNotifyFoodOrder"
+                        checked
+                      />
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-option">
+                    <div>
+                      <strong>New Room Booking</strong>
+                      <span>Notify reception when a room is booked.</span>
+                    </div>
+                    <label class="settings-switch">
+                      <input
+                        type="checkbox"
+                        id="settingNotifyRoomBooking"
+                        checked
+                      />
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-option">
+                    <div>
+                      <strong>New Venue Booking</strong>
+                      <span>Notify reception about new event bookings.</span>
+                    </div>
+                    <label class="settings-switch">
+                      <input
+                        type="checkbox"
+                        id="settingNotifyVenueBooking"
+                        checked
+                      />
+                      <span></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="venue-edit-actions">
+                <span id="settingsSaveMessage"></span>
+
+                <button
+                  type="button"
+                  class="controller-btn secondary-btn"
+                  id="resetSettingsBtn"
+                >
+                  <i class="bi bi-arrow-counterclockwise"></i>
+                  Reset
+                </button>
+
+                <button
+                  type="button"
+                  class="controller-btn primary-btn"
+                  id="saveSettingsBtn"
+                >
+                  <i class="bi bi-check-lg"></i>
+                  Save Settings
+                </button>
+              </div>
+            </div>
+          </div>
+                <!-- ✅ DANGER ZONE  -->
+          <div class="danger-zone-panel">
+            <div class="danger-zone-header">
+              <div>
+                <h3><i class="bi bi-exclamation-triangle"></i> Danger Zone</h3>
+                <p>Once you delete your data, there is no going back. Please be certain.</p>
+              </div>
+            </div>
+            <div class="danger-zone-content">
+              <button class="controller-btn danger-btn" id="factoryResetBtn">
+                <i class="bi bi-trash"></i> Factory Reset System
+              </button>
+            </div>
+          </div>
+
+        </section>
+        <!-- Reset warning modal -->
+        <div class="modal reset-modal" id="resetWarningModal">
+          <div class="reset-modal-dialog">
+            
+            <div class="reset-modal-header">
+              <i class="bi bi-exclamation-octagon"></i>
+              <h2>Are you absolutely sure?</h2>
+              <p>
+                This action <strong>cannot</strong> be undone. This will permanently delete:
+                <br>• All Food Items & Categories
+                <br>• All Orders & Bookings
+                <br>• All Rooms & Venues
+                <br>• All Staff (except you)
+                <br>• All Customer Data
+              </p>
+            </div>
+
+            <div class="reset-form-group">
+              <label>Enter your admin password to confirm:</label>
+              <input type="password" id="resetPasswordInput" placeholder="Enter password" />
+            </div>
+
+            <div class="reset-form-group">
+              <label>Type <strong>DELETE</strong> to confirm:</label>
+              <input type="text" id="resetConfirmInput" placeholder="DELETE" />
+            </div>
+
+            <div class="venue-edit-actions">
+              <button type="button" class="controller-btn secondary-btn" id="resetCancelBtn">Cancel</button>
+              <button type="button" class="controller-btn danger-btn" id="resetExecuteBtn" disabled>
+                I understand, reset system
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+    <div id="toastContainer"></div>
+    <!-- ==================== GLOBAL CONFIRMATION MODAL ==================== -->
+    <div class="confirm-modal" id="confirmModal">
+      <div class="confirm-backdrop" id="confirmBackdrop"></div>
+      <div class="confirm-dialog">
+        <div class="confirm-icon">
+          <i class="bi bi-exclamation-triangle" id="confirmIcon"></i>
+        </div>
+        <h3 id="confirmTitle">Are you sure?</h3>
+        <p id="confirmMessage">This action cannot be undone.</p>
+        <div class="confirm-actions">
+          <button
+            type="button"
+            class="controller-btn secondary-btn"
+            id="confirmCancelBtn"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="controller-btn primary-btn"
+            id="confirmOkBtn"
+          >
+            Yes, Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="asset/config.js"></script>
+    <script src="asset/toast.js"></script>
+    <script src="asset/controller.js"></script>
+  </body>
+</html>
