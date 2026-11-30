@@ -10,7 +10,7 @@ import { signToken } from "../utils/jwt.js";
 
 const cookieOptions = {
   httpOnly: true,
-  secure: false, // true on HTTPS, false on localhost
+  secure: true, // true on HTTPS, false on localhost
   sameSite: "lax", // Prevents CSRF attacks (for production we will change lax to strict)
   path: "/",
 };
