@@ -61,6 +61,11 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/message", messageRoutes);
 
 // ---------- 404 + error handling (must be last) ----------
+
+// ✅ Force the root route to serve index.html
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/index.html"));
+});
 app.use(notFound);
 app.use(errorHandler);
 
