@@ -1,3 +1,5 @@
+import { prisma } from "../config/db.js";
+
 function customerCodeGenerator() {
   return `CUS-${Math.floor(1000 + Math.random() * 9000)}`;
 }
